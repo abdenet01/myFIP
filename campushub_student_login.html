@@ -1,0 +1,163 @@
+<!DOCTYPE html><html lang="en" data-theme-pref="dark" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Login — Campus Opportunity Hub</title>
+  
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  
+  
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/theme-init.js"></script>
+</head>
+<body class="bg-light-surface d-bg-surface text-light-on-surface d-text-surface font-body antialiased selection-peach selection-navy">
+  <div class="min-h-1024 flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- MINIMAL AUTH TOP BAR (Logo + Back to Site + Theme Switcher) -->
+    <header class="w-full border-b border-light-border d-border bg-light-surface-card d-bg-card">
+      <div class="max-w-7xl mx-auto px-gutter-md md-px-gutter-lg lg-px-gutter-xl">
+        <div class="flex items-center justify-between gap-gutter-md min-h-72">
+          <a href="campushub_homepage.html" class="flex items-center gap-gutter-sm min-w-0 fv-outline-none fv-ring-2 fv-ring-periwinkle rounded">
+            <span class="w-10 h-10 rounded-md bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 3L2 8.5L12 14L20 9.6V15.5H22V8.5L12 3Z" fill="currentColor"></path>
+                <path d="M6 12.2V16.5C6 18.4 8.7 20 12 20C15.3 20 18 18.4 18 16.5V12.2L12 15.5L6 12.2Z" fill="currentColor" fill-opacity="0.82"></path>
+                <circle cx="20.5" cy="18.5" r="2.2" fill="#FDD6CD"></circle>
+              </svg>
+            </span>
+            <span class="brand-lockup-title font-headline text-title-md text-light-on-surface d-text-surface leading-tight truncate" data-design-text-token="title-md">Campus Opportunity Hub</span>
+          </a>
+
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <a href="campushub_explore_opportunities.html" class="hidden sm-inline-flex items-center gap-1 min-h-44 px-gutter-md rounded font-label text-label-lg text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface" data-design-text-token="label-lg">
+              <span class="material-symbols-outlined fs-18" aria-hidden="true">arrow_back</span>
+              <span>Browse Opportunities</span>
+            </a>
+
+            <!-- Theme Switcher (Light / Dark) -->
+            <div role="group" aria-label="Theme switcher" class="inline-flex items-center">
+              <button type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode" class="theme-btn inline-flex items-center justify-center w-8 h-8 rounded-full border border-light-border d-border text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface transition-colors duration-state-change ease-state-change cursor-pointer" aria-pressed="false">
+                <span class="material-symbols-outlined fs-18" aria-hidden="true">light_mode</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- CENTERED AUTHENTICATION CARD -->
+    <main class="flex-1 flex items-center justify-center px-gutter-md py-10 lg-py-14">
+      <section aria-label="Student login" class="w-full max-w-lg rounded-xl border border-light-border d-border bg-light-surface-card d-bg-card overflow-hidden">
+        <div class="p-gutter-lg sm-p-gutter-xl flex flex-col justify-center gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs text-center">
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface-card d-text-card">Welcome Back!</h1>
+            
+          </div>
+
+          <!-- Auth Feedback Banners -->
+          <!-- 1. Successful Login Feedback -->
+          <div id="auth-success" role="status" hidden class="p-gutter-md rounded border border-success bg-light-surface-elevated d-bg-elevated flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined fs-20 text-success mt-half shrink-0" aria-hidden="true">check_circle</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-title text-title-md text-light-on-surface d-text-surface" data-design-text-token="title-md">Login successful</p>
+              <p class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">Welcome back! Your saved opportunities and readiness questionnaires are now unlocked.</p>
+            </div>
+          </div>
+
+          <!-- 2. Incorrect Password Error -->
+          <div id="auth-error-password" role="alert" hidden class="p-gutter-md rounded border border-error bg-light-surface-elevated d-bg-elevated flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined fs-20 text-error mt-half shrink-0" aria-hidden="true">lock</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-title text-title-md text-light-on-surface d-text-surface" data-design-text-token="title-md">Incorrect password</p>
+              <p class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">The password you entered does not match this account. Please try again or reset your password.</p>
+            </div>
+          </div>
+
+          <!-- 3. Account Not Found Error -->
+          <div id="auth-error-not-found" role="alert" hidden class="p-gutter-md rounded border border-error bg-light-surface-elevated d-bg-elevated flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined fs-20 text-error mt-half shrink-0" aria-hidden="true">person_off</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-title text-title-md text-light-on-surface d-text-surface" data-design-text-token="title-md">Account not found</p>
+              <p class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">We couldn&#39;t find a CampusHub student account with that email address. Check for typos or create a new account.</p>
+            </div>
+          </div>
+
+          <!-- Login Form -->
+          <form id="login-form" novalidate data-submit-action="handleLoginSubmit" data-submit-args="[&quot;$event&quot;]" class="flex flex-col gap-gutter-md">
+            <!-- Email Address -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="login-email" class="font-label text-label-lg text-light-on-surface-card d-text-card" data-design-text-token="label-lg">Email Address</label>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined fs-20 text-light-on-surface-muted d-text-muted absolute left-3h pointer-events-none" aria-hidden="true">mail</span>
+                <input id="login-email" name="email" type="email" required autocomplete="email" data-input-action="clearLoginValidation" data-input-args="[&quot;email&quot;]" placeholder="student@gmail.com" class="w-full min-h-48 pl-11 pr-gutter-md rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface placeholder-muted d-placeholder-muted focus-outline-none focus-ring-2 focus-ring-periwinkle font-body text-body-md">
+              </div>
+              <p id="validation-email" hidden class="font-label text-label-md text-error" data-design-text-token="label-md">Please enter a valid student email address.</p>
+            </div>
+
+            <!-- Password -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="login-password" class="font-label text-label-lg text-light-on-surface-card d-text-card" data-design-text-token="label-lg">Password</label>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined fs-20 text-light-on-surface-muted d-text-muted absolute left-3h pointer-events-none" aria-hidden="true">lock</span>
+                <input id="login-password" name="password" type="password" required autocomplete="current-password" data-input-action="clearLoginValidation" data-input-args="[&quot;password&quot;]" placeholder="Enter your password" class="w-full min-h-48 pl-11 pr-12 rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface placeholder-muted d-placeholder-muted focus-outline-none focus-ring-2 focus-ring-periwinkle font-body text-body-md">
+                <button type="button" id="toggle-password-btn" data-action="togglePasswordVisibility" aria-label="Show password" aria-pressed="false" class="inline-flex items-center justify-center w-10 h-10 rounded text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface absolute right-1h cursor-pointer">
+                  <span id="toggle-password-icon" class="material-symbols-outlined fs-20" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+              <p id="validation-password" hidden class="font-label text-label-md text-error" data-design-text-token="label-md">Please enter your password (at least 6 characters).</p>
+            </div>
+
+            <!-- Remember Me & Forgot Password -->
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <label class="inline-flex items-center gap-gutter-xs min-h-44 cursor-pointer">
+                <input id="remember-me" type="checkbox" class="w-4 h-4 rounded border-light-border d-border text-light-primary d-text-primary focus-ring-periwinkle">
+                <span class="font-body text-body-md text-light-on-surface-card d-text-card" data-design-text-token="body-md">Remember me</span>
+              </label>
+
+              <a href="#forgot-password" data-action="showForgotNotice" data-prevent="true" class="inline-flex items-center min-h-44 font-label text-label-lg text-light-primary d-text-primary hover-underline" data-design-text-token="label-lg">Forgot password?</a>
+            </div>
+
+            <!-- Login Button (with Loading State) -->
+            <button id="login-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-xs min-h-48 px-gutter-xl rounded bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary hover-opacity-90 fv-outline-none fv-ring-2 fv-ring-periwinkle transition-opacity duration-state-change ease-state-change cursor-pointer dis-opacity-60 dis-cursor-wait">
+              <span id="login-spinner" hidden class="material-symbols-outlined fs-20 animate-spin" aria-hidden="true">progress_activity</span>
+              <span id="login-btn-label" class="font-label text-label-lg" data-design-text-token="label-lg">Login</span>
+            </button>
+          </form>
+
+          <!-- Below Form: Create Account Link -->
+          <div class="pt-gutter-sm border-t border-light-border d-border flex flex-col gap-gutter-sm">
+            <p class="font-body text-body-md text-light-on-surface-muted d-text-muted text-center" data-design-text-token="body-md">
+              Don&#39;t have an account? <a href="campushub_student_registration.html" class="font-label text-label-lg text-light-primary d-text-primary hover-underline" data-design-text-token="label-lg">Create an account.</a>
+            </p>
+
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- COMPACT AUTH FOOTER -->
+    <footer class="border-t border-light-border d-border bg-light-surface-card d-bg-card">
+      <div class="max-w-7xl mx-auto px-gutter-md md-px-gutter-lg lg-px-gutter-xl py-6 flex flex-col sm-flex-row items-center justify-between gap-gutter-sm">
+        <p class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">
+          © 2026 Campus Opportunity Hub (CampusHub). All rights reserved.
+        </p>
+        <div class="flex items-center gap-gutter-md">
+          <a href="campushub_about_us.html" class="font-label text-label-md text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface" data-design-text-token="label-md">About Us</a>
+          <a href="campushub_contact_us.html" class="font-label text-label-md text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface" data-design-text-token="label-md">Contact Us</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  
+
+  <script src="js/api.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/pages/student_login.js"></script>
+</body></html>

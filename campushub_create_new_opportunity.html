@@ -1,0 +1,436 @@
+<!DOCTYPE html><html lang="en" class="dark" data-theme-pref="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create New Opportunity — Campus Opportunity Hub Admin</title>
+  
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  
+  
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/theme-init.js"></script>
+</head>
+<body class="bg-light-surface d-bg-surface text-light-on-surface d-text-surface font-body antialiased selection-peach selection-navy">
+  <div class="min-h-1024 flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- DESKTOP ADMIN SIDEBAR -->
+    <aside aria-label="Administration navigation" class="hidden lg-flex lg-w-64 lg-shrink-0 min-h-1024 flex-col justify-between border-r border-light-border d-border bg-light-surface-card d-bg-card p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand -->
+        <a href="campushub_homepage.html" class="flex items-center gap-gutter-sm px-gutter-xs py-1 rounded fv-outline-none fv-ring-2 fv-ring-periwinkle">
+          <span class="w-10 h-10 rounded-md bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 3L2 8.5L12 14L20 9.6V15.5H22V8.5L12 3Z" fill="currentColor"></path>
+              <path d="M6 12.2V16.5C6 18.4 8.7 20 12 20C15.3 20 18 18.4 18 16.5V12.2L12 15.5L6 12.2Z" fill="currentColor" fill-opacity="0.82"></path>
+              <circle cx="20.5" cy="18.5" r="2.2" fill="#FDD6CD"></circle>
+            </svg>
+          </span>
+          <div class="flex flex-col min-w-0">
+            <span class="font-headline text-title-md text-light-on-surface d-text-surface leading-tight truncate" data-design-text-token="title-md">CampusHub</span>
+            <span class="font-label text-label-sm text-light-primary d-text-primary" data-design-text-token="label-sm">Admin Console</span>
+          </div>
+        </a>
+
+        <!-- Sidebar Links -->
+        <nav class="flex flex-col gap-gutter-xs">
+          <a href="campushub_admin_dashboard.html" class="min-h-44 px-gutter-md rounded text-light-on-surface-muted d-text-muted hover-bg-elevated d-hover-bg-elevated hover-text-surface d-hover-text-surface flex items-center gap-gutter-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined fs-20" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="campushub_manage_opportunities.html" class="min-h-44 px-gutter-md rounded text-light-on-surface-muted d-text-muted hover-bg-elevated d-hover-bg-elevated hover-text-surface d-hover-text-surface flex items-center gap-gutter-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined fs-20" aria-hidden="true">work</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Opportunities</span>
+          </a>
+          <a href="#create-opportunity-main" aria-current="page" class="min-h-44 px-gutter-md rounded bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined fs-20" aria-hidden="true">add_circle</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Add Opportunity</span>
+          </a>
+          
+          <a href="campushub_admin_dashboard.html" class="min-h-44 px-gutter-md rounded text-light-on-surface-muted d-text-muted hover-bg-elevated d-hover-bg-elevated hover-text-surface d-hover-text-surface flex items-center gap-gutter-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined fs-20" aria-hidden="true">group</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Users</span>
+          </a>
+          <a href="campushub_admin_dashboard.html" class="min-h-44 px-gutter-md rounded text-light-on-surface-muted d-text-muted hover-bg-elevated d-hover-bg-elevated hover-text-surface d-hover-text-surface flex items-center gap-gutter-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined fs-20" aria-hidden="true">category</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Categories</span>
+          </a>
+          
+          
+        </nav>
+      </div>
+
+      <!-- Bottom Logout -->
+      <div class="pt-gutter-md border-t border-light-border d-border">
+        <a href="#logout" data-action="logout" data-prevent="true" class="min-h-44 px-gutter-md rounded text-error hover-bg-elevated d-hover-bg-elevated flex items-center gap-gutter-sm transition-colors duration-state-change">
+          <span class="material-symbols-outlined fs-20" aria-hidden="true">logout</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- RIGHT CONTENT SHELL -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP HEADER -->
+      <header class="sticky top-0 z-30 border-b border-light-border d-border bg-light-surface-card d-bg-card">
+        <div class="px-gutter-md md-px-gutter-lg lg-px-gutter-xl min-h-72 flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <button type="button" data-action="openMobileSidebar" aria-label="Open navigation sidebar" class="lg-hidden inline-flex items-center justify-center w-11 h-11 rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface cursor-pointer shrink-0">
+              <span class="material-symbols-outlined fs-22" aria-hidden="true">menu</span>
+            </button>
+
+            <div class="flex flex-col min-w-0">
+              <span class="font-headline text-title-md text-light-on-surface d-text-surface truncate" data-design-text-token="title-md">Create New Opportunity</span>
+              <span class="font-label text-label-md text-light-on-surface-muted d-text-muted hidden sm-inline" data-design-text-token="label-md">Admin Console • Opportunity Publisher &amp; Questionnaire Builder</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <a href="campushub_manage_opportunities.html" class="hidden sm-inline-flex min-h-10 px-3 rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface hover-bg-elevated d-hover-bg-elevated font-label text-label-md items-center gap-1h" data-design-text-token="label-md">
+              <span class="material-symbols-outlined fs-18" aria-hidden="true">arrow_back</span>
+              <span>All Opportunities</span>
+            </a>
+
+            <!-- Theme Switcher -->
+            <div role="group" aria-label="Theme switcher" class="hidden sm-inline-flex items-center">
+              <button type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode" class="theme-btn inline-flex items-center justify-center w-8 h-8 rounded-full border border-light-border d-border text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface transition-colors duration-state-change ease-state-change cursor-pointer" aria-pressed="false">
+                <span class="material-symbols-outlined fs-18" aria-hidden="true">light_mode</span>
+              </button>
+            </div>
+
+            <span class="inline-flex items-center gap-gutter-xs pl-1 pr-2h py-1 rounded-full border border-light-border d-border bg-light-surface d-bg-surface">
+              <span class="w-9 h-9 rounded-full bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary font-label text-label-md flex items-center justify-center shrink-0" data-design-text-token="label-md" data-user-initials></span>
+              <span class="hidden md-inline font-label text-label-md text-light-on-surface d-text-surface" data-design-text-token="label-md" data-user-name></span>
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN FORM CONTENT -->
+      <main id="create-opportunity-main" class="flex-1 px-gutter-md md-px-gutter-lg lg-px-gutter-xl py-8 flex flex-col gap-gutter-lg max-w-5xl w-full mx-auto">
+
+        <!-- PAGE TITLE & PROGRESS INDICATOR -->
+        <section class="p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-card d-bg-card flex flex-col gap-gutter-md">
+          <div class="flex flex-col sm-flex-row sm-items-center justify-between gap-2">
+            <div>
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface-card d-text-card">Create New Opportunity</h1>
+              
+            </div>
+            <span id="form-progress-badge" class="self-start sm-self-center px-3 py-1 rounded-full bg-light-sky-tint d-bg-sky font-label text-label-md text-light-on-sky-tint d-text-on-sky whitespace-nowrap tabular-nums" data-design-text-token="label-md">0% Complete</span>
+          </div>
+
+          <div class="w-full h-2h rounded-full bg-light-surface-elevated d-bg-elevated overflow-hidden" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Form completion progress">
+            <div id="form-progress-bar" class="h-full rounded-full bg-light-primary d-bg-primary transition-all duration-300 w-pct-15"></div>
+          </div>
+
+          <nav aria-label="Form sections" class="flex flex-wrap gap-2">
+            <a href="#sec-basic" class="px-2h py-1 rounded bg-light-surface-elevated d-bg-elevated font-label text-label-sm text-light-on-surface d-text-surface hover-bg-sky d-hover-bg-sky" data-design-text-token="label-sm">1. Basic Info</a>
+            <a href="#sec-description" class="px-2h py-1 rounded bg-light-surface-elevated d-bg-elevated font-label text-label-sm text-light-on-surface d-text-surface hover-bg-sky d-hover-bg-sky" data-design-text-token="label-sm">2. Description</a>
+            <a href="#sec-eligibility" class="px-2h py-1 rounded bg-light-surface-elevated d-bg-elevated font-label text-label-sm text-light-on-surface d-text-surface hover-bg-sky d-hover-bg-sky" data-design-text-token="label-sm">3. Eligibility</a>
+            <a href="#sec-application" class="px-2h py-1 rounded bg-light-surface-elevated d-bg-elevated font-label text-label-sm text-light-on-surface d-text-surface hover-bg-sky d-hover-bg-sky" data-design-text-token="label-sm">4. Application Info</a>
+            <a href="#sec-documents" class="px-2h py-1 rounded bg-light-surface-elevated d-bg-elevated font-label text-label-sm text-light-on-surface d-text-surface hover-bg-sky d-hover-bg-sky" data-design-text-token="label-sm">5. Documents</a>
+            <a href="#sec-questionnaire" class="px-2h py-1 rounded bg-light-surface-elevated d-bg-elevated font-label text-label-sm text-light-on-surface d-text-surface hover-bg-sky d-hover-bg-sky" data-design-text-token="label-sm">6. Questionnaire Builder</a>
+          </nav>
+        </section>
+
+        <!-- FEEDBACK BANNER -->
+        <div id="admin-feedback" hidden role="status" aria-live="polite" class="p-gutter-md rounded-md border border-light-border d-border bg-light-surface-elevated d-bg-elevated flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span id="admin-feedback-icon" class="material-symbols-outlined fs-20 text-success shrink-0" aria-hidden="true">check_circle</span>
+            <span id="admin-feedback-text" class="font-body text-body-md text-light-on-surface d-text-surface" data-design-text-token="body-md">Saved.</span>
+          </div>
+          <button type="button" data-hide-target="admin-feedback" aria-label="Dismiss" class="text-light-on-surface-muted d-text-muted cursor-pointer">
+            <span class="material-symbols-outlined fs-18" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <form id="create-opp-form" novalidate class="flex flex-col gap-gutter-lg">
+
+          <!-- 1. BASIC INFORMATION -->
+          <section id="sec-basic" class="p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-card d-bg-card flex flex-col gap-gutter-md">
+            <div class="pb-gutter-xs border-b border-light-border d-border">
+              <h2 class="font-headline text-headline-sm text-light-on-surface-card d-text-card" data-design-text-token="headline-sm">1. Basic Information</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md-grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-1h">
+                <div class="flex items-center justify-between">
+                  <label for="opp-title" class="font-label text-label-md text-light-on-surface-card d-text-card" data-design-text-token="label-md">Opportunity Title</label>
+                  <span class="px-2 py-half rounded bg-light-peach-tint d-bg-peach font-label text-label-sm text-light-on-peach-tint d-text-on-peach" data-design-text-token="label-sm">Required</span>
+                </div>
+                <input id="opp-title" type="text" data-input-action="updateProgress" placeholder="e.g., Product Design Intern — Summer 2027" required class="w-full min-h-44 px-3 rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface font-body text-body-md">
+                <p id="err-opp-title" hidden class="font-label text-label-sm text-error" data-design-text-token="label-sm">Opportunity title is required.</p>
+              </div>
+
+              <div class="flex flex-col gap-1h">
+                <div class="flex items-center justify-between">
+                  <label for="opp-org" class="font-label text-label-md text-light-on-surface-card d-text-card" data-design-text-token="label-md">Organization</label>
+                  <span class="px-2 py-half rounded bg-light-peach-tint d-bg-peach font-label text-label-sm text-light-on-peach-tint d-text-on-peach" data-design-text-token="label-sm">Required</span>
+                </div>
+                <input id="opp-org" type="text" data-input-action="updateProgress" placeholder="e.g., Sidama Tech Hub" required class="w-full min-h-44 px-3 rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface font-body text-body-md">
+                <p id="err-opp-org" hidden class="font-label text-label-sm text-error" data-design-text-token="label-sm">Organization name is required.</p>
+              </div>
+
+              <div class="flex flex-col gap-1h">
+                <label for="opp-category" class="font-label text-label-md text-light-on-surface-card d-text-card" data-design-text-token="label-md">Category</label>
+                <select id="opp-category" data-change-action="updateProgress" class="w-full min-h-44 px-3 rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface font-body text-body-md">
+                  <option value="Internship">Internship</option>
+                  <option value="Scholarship">Scholarship</option>
+                  <option value="Research">Research Grant</option>
+                  <option value="Fellowship">Fellowship</option>
+                  <option value="Workshop">Workshop / Bootcamp</option>
+                  <option value="Hackathon">Hackathon</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-1h">
+                <label for="opp-type" class="font-label text-label-md text-light-on-surface-card d-text-card" data-design-text-token="label-md">Opportunity Type</label>
+                <select id="opp-type" class="w-full min-h-44 px-3 rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface font-body text-body-md">
+                  <option value="Summer Program">Summer Program</option>
+                  <option value="Full-time">Full-time</option>
+                  <option value="Part-time">Part-time</option>
+                  <option value="Grant / Award">Grant / Award</option>
+                  <option value="Competition">Competition</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-1h">
+                <label for="opp-location" class="font-label text-label-md text-light-on-surface-card d-text-card" data-design-text-token="label-md">Location</label>
+                <input id="opp-location" type="text" data-input-action="updateProgress" placeholder="e.g., Remote, Hybrid, or Hawassa, Ethiopia" class="w-full min-h-44 px-3 rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface font-body text-body-md">
+              </div>
+
+              <div class="flex flex-col gap-1h">
+                <label for="opp-logo" class="font-label text-label-md text-light-on-surface-card d-text-card" data-design-text-token="label-md">Organization Logo</label>
+                <div class="min-h-44 px-3 rounded border border-dashed border-light-border d-border bg-light-surface d-bg-surface flex items-center justify-between gap-2">
+                  <span id="logo-file-name" class="font-body text-body-md text-light-on-surface-muted d-text-muted truncate" data-design-text-token="body-md">PNG, JPG, or SVG (max 2 MB)</span>
+                  <label for="opp-logo" class="px-2h py-1 rounded bg-light-surface-elevated d-bg-elevated font-label text-label-sm text-light-primary d-text-primary cursor-pointer shrink-0" data-design-text-token="label-sm">Upload</label>
+                  <input id="opp-logo" type="file" accept="image/*" class="hidden" data-file-label="logo-file-name" data-file-fallback="PNG, JPG, or SVG">
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. DESCRIPTION -->
+          <section id="sec-description" class="p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-card d-bg-card flex flex-col gap-gutter-md">
+            <div class="pb-gutter-xs border-b border-light-border d-border">
+              <h2 class="font-headline text-headline-sm text-light-on-surface-card d-text-card" data-design-text-token="headline-sm">2. Description</h2>
+            </div>
+
+            <div class="flex flex-col gap-1h">
+              <div class="flex items-center justify-between">
+                <label for="opp-short-desc" class="font-label text-label-md text-light-on-surface-card d-text-card" data-design-text-token="label-md">Short Description</label>
+                <span class="px-2 py-half rounded bg-light-peach-tint d-bg-peach font-label text-label-sm text-light-on-peach-tint d-text-on-peach" data-design-text-token="label-sm">Required</span>
+              </div>
+              <input id="opp-short-desc" type="text" data-input-action="updateProgress" placeholder="One-sentence summary displayed on Explore and Dashboard cards..." required class="w-full min-h-44 px-3 rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface font-body text-body-md">
+              <p id="err-opp-short-desc" hidden class="font-label text-label-sm text-error" data-design-text-token="label-sm">Short description is required.</p>
+            </div>
+
+            <div class="flex flex-col gap-1h">
+              <label for="opp-full-desc" class="font-label text-label-md text-light-on-surface-card d-text-card" data-design-text-token="label-md">Full Description</label>
+              <textarea id="opp-full-desc" rows="4" data-input-action="updateProgress" placeholder="Detailed overview of the program, mentorship, and team..." class="w-full p-3 rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface font-body text-body-md"></textarea>
+            </div>
+
+            <div class="flex flex-col gap-1h">
+              <label for="opp-benefits" class="font-label text-label-md text-light-on-surface-card d-text-card" data-design-text-token="label-md">Responsibilities or Benefits</label>
+              <textarea id="opp-benefits" rows="3" placeholder="Stipend, housing support, key deliverables, or learning outcomes..." class="w-full p-3 rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface font-body text-body-md"></textarea>
+            </div>
+          </section>
+
+          <!-- 3. ELIGIBILITY -->
+          <section id="sec-eligibility" class="p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-card d-bg-card flex flex-col gap-gutter-md">
+            <div class="pb-gutter-xs border-b border-light-border d-border">
+              <h2 class="font-headline text-headline-sm text-light-on-surface-card d-text-card" data-design-text-token="headline-sm">3. Eligibility</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md-grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-1h">
+                <label for="opp-elig-req" class="font-label text-label-md text-light-on-surface-card d-text-card" data-design-text-token="label-md">Eligibility Requirements</label>
+                <textarea id="opp-elig-req" rows="3" data-input-action="updateProgress" placeholder="e.g., Currently enrolled undergraduate or graduate student..." class="w-full p-3 rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface font-body text-body-md"></textarea>
+              </div>
+
+              <div class="flex flex-col gap-1h">
+                <label for="opp-skills" class="font-label text-label-md text-light-on-surface-card d-text-card" data-design-text-token="label-md">Required Skills</label>
+                <textarea id="opp-skills" rows="3" placeholder="e.g., Figma, Prototyping, User Research, Design Systems..." class="w-full p-3 rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface font-body text-body-md"></textarea>
+              </div>
+
+              <div class="flex flex-col gap-1h">
+                <label for="opp-academic" class="font-label text-label-md text-light-on-surface-card d-text-card" data-design-text-token="label-md">Academic Requirements</label>
+                <input id="opp-academic" type="text" placeholder="e.g., Junior or Senior standing, CS / Design / HCI" class="w-full min-h-44 px-3 rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface font-body text-body-md">
+              </div>
+
+              <div class="flex flex-col gap-1h">
+                <label for="opp-restrictions" class="font-label text-label-md text-light-on-surface-card d-text-card" data-design-text-token="label-md">Mandatory Restrictions (Blocking Only)</label>
+                <input id="opp-restrictions" type="text" placeholder="e.g., Must be available full-time Jun–Aug 2027" class="w-full min-h-44 px-3 rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface font-body text-body-md">
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. APPLICATION INFORMATION -->
+          <section id="sec-application" class="p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-card d-bg-card flex flex-col gap-gutter-md">
+            <div class="pb-gutter-xs border-b border-light-border d-border">
+              <h2 class="font-headline text-headline-sm text-light-on-surface-card d-text-card" data-design-text-token="headline-sm">4. Application Information</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md-grid-cols-3 gap-gutter-md">
+              <div class="flex flex-col gap-1h">
+                <div class="flex items-center justify-between">
+                  <label for="opp-deadline" class="font-label text-label-md text-light-on-surface-card d-text-card" data-design-text-token="label-md">Application Deadline</label>
+                  <span class="px-2 py-half rounded bg-light-peach-tint d-bg-peach font-label text-label-sm text-light-on-peach-tint d-text-on-peach" data-design-text-token="label-sm">Required</span>
+                </div>
+                <input id="opp-deadline" type="date" data-change-action="updateProgress" required class="w-full min-h-44 px-3 rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface font-body text-body-md">
+                <p id="err-opp-deadline" hidden class="font-label text-label-sm text-error" data-design-text-token="label-sm">Deadline date is required.</p>
+              </div>
+
+              <div class="flex flex-col gap-1h">
+                <div class="flex items-center justify-between">
+                  <label for="opp-url" class="font-label text-label-md text-light-on-surface-card d-text-card" data-design-text-token="label-md">Official Application URL</label>
+                  <span class="px-2 py-half rounded bg-light-peach-tint d-bg-peach font-label text-label-sm text-light-on-peach-tint d-text-on-peach" data-design-text-token="label-sm">Required</span>
+                </div>
+                <input id="opp-url" type="url" data-input-action="updateProgress" placeholder="https://careers.organization.org/apply" required class="w-full min-h-44 px-3 rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface font-body text-body-md">
+                <p id="err-opp-url" hidden class="font-label text-label-sm text-error" data-design-text-token="label-sm">Enter a valid https:// URL.</p>
+              </div>
+
+              <div class="flex flex-col gap-1h">
+                <label for="opp-source-url" class="font-label text-label-md text-light-on-surface-card d-text-card" data-design-text-token="label-md">Source URL (Optional)</label>
+                <input id="opp-source-url" type="url" placeholder="https://organization.org/announcement" class="w-full min-h-44 px-3 rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface font-body text-body-md">
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1h">
+              <label for="opp-instructions" class="font-label text-label-md text-light-on-surface-card d-text-card" data-design-text-token="label-md">Application Instructions</label>
+              <textarea id="opp-instructions" rows="2" placeholder="Any special steps students should follow before redirecting to the official website..." class="w-full p-3 rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface font-body text-body-md"></textarea>
+            </div>
+          </section>
+
+          <!-- 5. REQUIRED DOCUMENTS -->
+          <section id="sec-documents" class="p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-card d-bg-card flex flex-col gap-gutter-md">
+            <div class="pb-gutter-xs border-b border-light-border d-border">
+              <h2 class="font-headline text-headline-sm text-light-on-surface-card d-text-card" data-design-text-token="headline-sm">5. Required Documents</h2>
+              <p class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">Define which documents students should attach during Step 3 of the questionnaire.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm-grid-cols-2 lg-grid-cols-4 gap-gutter-sm">
+              <div class="p-gutter-md rounded border border-light-border d-border bg-light-surface d-bg-surface flex flex-col gap-2">
+                <span class="font-title text-title-md text-light-on-surface d-text-surface" data-design-text-token="title-md">CV / Resume</span>
+                <select aria-label="CV requirement" class="min-h-10 px-2h rounded border border-light-border d-border bg-light-surface-card d-bg-card font-label text-label-md">
+                  <option value="required" selected>Required</option>
+                  <option value="optional">Optional</option>
+                  <option value="none">Not Needed</option>
+                </select>
+              </div>
+
+              <div class="p-gutter-md rounded border border-light-border d-border bg-light-surface d-bg-surface flex flex-col gap-2">
+                <span class="font-title text-title-md text-light-on-surface d-text-surface" data-design-text-token="title-md">Certificates</span>
+                <select aria-label="Certificates requirement" class="min-h-10 px-2h rounded border border-light-border d-border bg-light-surface-card d-bg-card font-label text-label-md">
+                  <option value="required">Required</option>
+                  <option value="optional" selected>Optional</option>
+                  <option value="none">Not Needed</option>
+                </select>
+              </div>
+
+              <div class="p-gutter-md rounded border border-light-border d-border bg-light-surface d-bg-surface flex flex-col gap-2">
+                <span class="font-title text-title-md text-light-on-surface d-text-surface" data-design-text-token="title-md">Portfolio</span>
+                <select aria-label="Portfolio requirement" class="min-h-10 px-2h rounded border border-light-border d-border bg-light-surface-card d-bg-card font-label text-label-md">
+                  <option value="required">Required</option>
+                  <option value="optional" selected>Optional</option>
+                  <option value="none">Not Needed</option>
+                </select>
+              </div>
+
+              <div class="p-gutter-md rounded border border-light-border d-border bg-light-surface d-bg-surface flex flex-col gap-2">
+                <span class="font-title text-title-md text-light-on-surface d-text-surface" data-design-text-token="title-md">Supporting Docs</span>
+                <select aria-label="Supporting documents requirement" class="min-h-10 px-2h rounded border border-light-border d-border bg-light-surface-card d-bg-card font-label text-label-md">
+                  <option value="required">Required</option>
+                  <option value="optional" selected>Optional</option>
+                  <option value="none">Not Needed</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <!-- 6. DYNAMIC QUESTIONNAIRE BUILDER -->
+          <section id="sec-questionnaire" class="p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-card d-bg-card flex flex-col gap-gutter-md">
+            <div class="pb-gutter-xs border-b border-light-border d-border flex flex-col sm-flex-row sm-items-center justify-between gap-2">
+              <div>
+                <h2 class="font-headline text-headline-sm text-light-on-surface-card d-text-card" data-design-text-token="headline-sm">6. Dynamic Questionnaire Builder</h2>
+                <p class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">Add opportunity-specific questions, choose input types, and link answers to eligibility checks.</p>
+              </div>
+              <button type="button" data-action="addQuestion" class="self-start sm-self-center min-h-10 px-gutter-md rounded bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary font-label text-label-md inline-flex items-center gap-1h cursor-pointer shrink-0" data-design-text-token="label-md">
+                <span class="material-symbols-outlined fs-18" aria-hidden="true">add</span>
+                <span>Add Question</span>
+              </button>
+            </div>
+
+            <div id="question-builder-list" class="flex flex-col gap-gutter-md"></div>
+          </section>
+
+          <!-- BOTTOM ACTIONS -->
+          <div class="p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-card d-bg-card flex flex-col sm-flex-row sm-items-center justify-between gap-gutter-sm">
+            <button type="button" data-action="saveDraft" class="min-h-44 px-gutter-lg rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface hover-bg-elevated d-hover-bg-elevated font-label text-label-lg cursor-pointer" data-design-text-token="label-lg">Save Draft</button>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" data-action="openPreview" class="min-h-44 px-gutter-lg rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface hover-bg-elevated d-hover-bg-elevated font-label text-label-lg inline-flex items-center gap-1h cursor-pointer" data-design-text-token="label-lg">
+                <span class="material-symbols-outlined fs-18" aria-hidden="true">visibility</span>
+                <span>Preview</span>
+              </button>
+
+              <button type="button" data-action="publishOpportunity" class="min-h-44 px-gutter-lg rounded bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary font-label text-label-lg inline-flex items-center gap-1h cursor-pointer" data-design-text-token="label-lg">
+                <span class="material-symbols-outlined fs-18" aria-hidden="true">publish</span>
+                <span>Publish Opportunity</span>
+              </button>
+            </div>
+          </div>
+
+        </form>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- MOBILE SIDEBAR DRAWER -->
+  <div id="mobile-sidebar" hidden class="fixed inset-0 z-50 lg-hidden flex">
+    <div data-action="closeMobileSidebar" class="fixed inset-0 bg-overlay-dark"></div>
+    <aside aria-label="Mobile administration navigation" class="relative z-10 w-72 max-w-85vw min-h-1024 bg-light-surface-card d-bg-card border-r border-light-border d-border p-gutter-md flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span class="font-headline text-title-md text-light-on-surface d-text-surface" data-design-text-token="title-md">CampusHub Admin</span>
+          <button type="button" data-action="closeMobileSidebar" aria-label="Close navigation menu" class="w-10 h-10 rounded border border-light-border d-border flex items-center justify-center text-light-on-surface d-text-surface cursor-pointer">
+            <span class="material-symbols-outlined fs-20" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <nav class="flex flex-col gap-1">
+          <a href="campushub_admin_dashboard.html" class="min-h-44 px-gutter-md rounded text-light-on-surface d-text-surface flex items-center gap-gutter-sm font-label text-label-lg" data-design-text-token="label-lg">Dashboard</a>
+          <a href="campushub_manage_opportunities.html" class="min-h-44 px-gutter-md rounded text-light-on-surface d-text-surface flex items-center gap-gutter-sm font-label text-label-lg" data-design-text-token="label-lg">Opportunities</a>
+          <a href="#create-opportunity-main" data-action="closeMobileSidebar" class="min-h-44 px-gutter-md rounded bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary flex items-center gap-gutter-sm font-label text-label-lg" data-design-text-token="label-lg">Add Opportunity</a>
+          <a href="#logout" data-action="logout" data-prevent="true" class="min-h-44 px-gutter-md rounded text-error flex items-center gap-gutter-sm font-label text-label-lg" data-design-text-token="label-lg">Logout</a>
+        </nav>
+      </div>
+    </aside>
+  </div>
+
+  <!-- PREVIEW MODAL -->
+  <div id="preview-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-overlay-dark">
+    <div role="dialog" aria-modal="true" aria-labelledby="preview-modal-title" class="w-full max-w-lg rounded-lg border border-light-border d-border bg-light-surface-card d-bg-card p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <h3 id="preview-modal-title" class="font-headline text-headline-sm text-light-on-surface-card d-text-card" data-design-text-token="headline-sm">Opportunity Preview</h3>
+        <button type="button" data-action="closePreview" aria-label="Close preview" class="inline-flex items-center justify-center w-10 h-10 rounded border border-light-border d-border text-light-on-surface-muted d-text-muted cursor-pointer">
+          <span class="material-symbols-outlined fs-20" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="preview-modal-body" class="flex flex-col gap-2 font-body text-body-md text-light-on-surface d-text-surface"></div>
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-border d-border">
+        <button type="button" data-action="closePreview" class="min-h-44 px-gutter-lg rounded bg-light-primary d-bg-primary font-label text-label-lg text-light-on-primary d-text-on-primary cursor-pointer" data-design-text-token="label-lg">Close Preview</button>
+      </div>
+    </div>
+  </div>
+
+  
+
+  <script src="js/api.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/pages/create_new_opportunity.js"></script>
+</body></html>

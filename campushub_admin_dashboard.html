@@ -1,0 +1,570 @@
+<!DOCTYPE html><html lang="en" class="dark" data-theme-pref="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administration Dashboard — Campus Opportunity Hub</title>
+  
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  
+  
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/theme-init.js"></script>
+</head>
+<body class="bg-light-surface d-bg-surface text-light-on-surface d-text-surface font-body antialiased selection-peach selection-navy">
+  <div class="min-h-1024 flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- DESKTOP ADMIN SIDEBAR -->
+    <aside aria-label="Administration navigation" class="hidden lg-flex lg-w-64 lg-shrink-0 min-h-1024 flex-col justify-between border-r border-light-border d-border bg-light-surface-card d-bg-card p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand + Admin Badge -->
+        <a href="campushub_homepage.html" class="flex items-center gap-gutter-sm px-gutter-xs py-1 rounded fv-outline-none fv-ring-2 fv-ring-periwinkle">
+          <span class="w-10 h-10 rounded-md bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 3L2 8.5L12 14L20 9.6V15.5H22V8.5L12 3Z" fill="currentColor"></path>
+              <path d="M6 12.2V16.5C6 18.4 8.7 20 12 20C15.3 20 18 18.4 18 16.5V12.2L12 15.5L6 12.2Z" fill="currentColor" fill-opacity="0.82"></path>
+              <circle cx="20.5" cy="18.5" r="2.2" fill="#FDD6CD"></circle>
+            </svg>
+          </span>
+          <div class="flex flex-col min-w-0">
+            <span class="font-headline text-title-md text-light-on-surface d-text-surface leading-tight truncate" data-design-text-token="title-md">CampusHub</span>
+            <span class="font-label text-label-sm text-light-primary d-text-primary" data-design-text-token="label-sm">Admin Console</span>
+          </div>
+        </a>
+
+        <!-- Sidebar Links -->
+        <nav class="flex flex-col gap-gutter-xs">
+          <a href="#admin-main" aria-current="page" class="min-h-44 px-gutter-md rounded bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined fs-20" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="#analytics-section" class="min-h-44 px-gutter-md rounded text-light-on-surface-muted d-text-muted hover-bg-elevated d-hover-bg-elevated hover-text-surface d-hover-text-surface flex items-center gap-gutter-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined fs-20" aria-hidden="true">work</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Opportunities</span>
+          </a>
+          <a href="#add-opportunity" data-action="openAdminModal" data-args="[&quot;Add New Opportunity&quot;, &quot;Publish a verified internship, scholarship, fellowship, or research listing directly to CampusHub.&quot;]" data-prevent="true" class="min-h-44 px-gutter-md rounded text-light-on-surface-muted d-text-muted hover-bg-elevated d-hover-bg-elevated hover-text-surface d-hover-text-surface flex items-center gap-gutter-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined fs-20" aria-hidden="true">add_circle</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Add Opportunity</span>
+          </a>
+          
+          <a href="#users" data-action="openAdminModal" data-args="[&quot;Manage Users&quot;, &quot;Search student accounts, verify university domains, or update role permissions.&quot;]" data-prevent="true" class="min-h-44 px-gutter-md rounded text-light-on-surface-muted d-text-muted hover-bg-elevated d-hover-bg-elevated hover-text-surface d-hover-text-surface flex items-center gap-gutter-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined fs-20" aria-hidden="true">group</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Users</span>
+          </a>
+          <a href="#categories" data-action="openAdminModal" data-args="[&quot;Manage Categories&quot;, &quot;Configure opportunity categories, taxonomy tags, and eligibility templates.&quot;]" data-prevent="true" class="min-h-44 px-gutter-md rounded text-light-on-surface-muted d-text-muted hover-bg-elevated d-hover-bg-elevated hover-text-surface d-hover-text-surface flex items-center gap-gutter-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined fs-20" aria-hidden="true">category</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Categories</span>
+          </a>
+          
+          
+        </nav>
+      </div>
+
+      <!-- Bottom Logout -->
+      <div class="pt-gutter-md border-t border-light-border d-border">
+        <a href="#logout" data-action="logout" data-prevent="true" class="min-h-44 px-gutter-md rounded text-error hover-bg-elevated d-hover-bg-elevated flex items-center gap-gutter-sm transition-colors duration-state-change">
+          <span class="material-symbols-outlined fs-20" aria-hidden="true">logout</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- RIGHT CONTENT SHELL -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP HEADER -->
+      <header class="sticky top-0 z-30 border-b border-light-border d-border bg-light-surface-card d-bg-card">
+        <div class="px-gutter-md md-px-gutter-lg lg-px-gutter-xl min-h-72 flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <button type="button" data-action="openMobileSidebar" aria-label="Open navigation sidebar" class="lg-hidden inline-flex items-center justify-center w-11 h-11 rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface cursor-pointer shrink-0">
+              <span class="material-symbols-outlined fs-22" aria-hidden="true">menu</span>
+            </button>
+
+            <div class="flex flex-col min-w-0">
+              <h1 class="font-headline text-title-lg text-light-on-surface d-text-surface truncate" data-design-text-token="title-lg">Administration Dashboard</h1>
+              <span class="font-label text-label-md text-light-on-surface-muted d-text-muted hidden sm-inline" data-design-text-token="label-md">Platform Overview • Academic Year 2026–2027</span>
+            </div>
+          </div>
+
+          <!-- Header Actions: Search, Notifications, Theme Switcher, Admin Profile -->
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <div class="hidden md-flex items-center relative">
+              <span class="material-symbols-outlined fs-18 text-light-on-surface-muted d-text-muted absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+              <input type="search" aria-label="Search opportunities, students, or submissions" placeholder="Search records..." class="w-52 lg-w-64 min-h-40 pl-9 pr-3 rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface font-body text-body-md focus-border-primary d-focus-border-primary focus-ring-2 focus-ring-periwinkle-soft">
+            </div>
+
+            <button type="button" data-action="openAdminModal" data-args="[&quot;Admin Notifications&quot;, &quot;&quot;]" aria-label="Notifications" title="Notifications" class="relative inline-flex items-center justify-center w-11 h-11 rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface hover-bg-elevated d-hover-bg-elevated cursor-pointer">
+              <span class="material-symbols-outlined fs-20" aria-hidden="true">notifications</span>
+              <span class="w-2h h-2h rounded-full bg-soft-peach border border-deep-navy absolute top-2 right-2" aria-hidden="true"></span>
+            </button>
+
+            <!-- Theme Switcher -->
+            <div role="group" aria-label="Theme switcher" class="hidden sm-inline-flex items-center">
+              <button type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode" class="theme-btn inline-flex items-center justify-center w-8 h-8 rounded-full border border-light-border d-border text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface transition-colors duration-state-change ease-state-change cursor-pointer" aria-pressed="false">
+                <span class="material-symbols-outlined fs-18" aria-hidden="true">light_mode</span>
+              </button>
+            </div>
+
+            <!-- Admin Profile -->
+            <button type="button" data-action="openAdminModal" data-args="[&quot;Admin Profile&quot;, &quot;&quot;]" aria-label="Admin profile" class="inline-flex items-center gap-gutter-xs pl-1 pr-2h py-1 rounded-full border border-light-border d-border bg-light-surface d-bg-surface hover-bg-elevated d-hover-bg-elevated cursor-pointer">
+              <span class="w-9 h-9 rounded-full bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary font-label text-label-md flex items-center justify-center shrink-0" data-design-text-token="label-md" data-user-initials></span>
+              <span class="hidden md-inline font-label text-label-md text-light-on-surface d-text-surface" data-design-text-token="label-md" data-user-name></span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN ADMIN CONTENT -->
+      <main id="admin-main" class="flex-1 px-gutter-md md-px-gutter-lg lg-px-gutter-xl py-8 flex flex-col gap-gutter-xl max-w-7xl w-full mx-auto">
+
+        <!-- QUICK ACTIONS BAR -->
+        <section aria-label="Quick actions" class="p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-card d-bg-card flex flex-col md-flex-row md-items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-light-primary d-text-primary" data-design-text-token="label-md">Administrative Control Center</span>
+            <h2 class="font-headline text-headline-md text-light-on-surface-card d-text-card" data-design-text-token="headline-md" data-user-name>Welcome back</h2>
+            <p class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">Monitor platform growth, review student-submitted opportunities, and keep listings up to date.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+            <button type="button" data-action="openAdminModal" data-args="[&quot;Add New Opportunity&quot;, &quot;Create and publish a new verified opportunity listing with custom eligibility questions.&quot;]" class="min-h-44 px-gutter-lg rounded bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary font-label text-label-lg inline-flex items-center gap-2 cursor-pointer" data-design-text-token="label-lg">
+              <span class="material-symbols-outlined fs-18" aria-hidden="true">add_circle</span>
+              <span>Add Opportunity</span>
+            </button>
+
+            <a href="#pending-tasks" class="min-h-44 px-gutter-md rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface hover-bg-elevated d-hover-bg-elevated font-label text-label-lg inline-flex items-center gap-2" data-design-text-token="label-lg">
+              <span class="material-symbols-outlined fs-18" aria-hidden="true">rate_review</span>
+              <span>Review Submissions</span>
+            </a>
+
+            <button type="button" data-action="openAdminModal" data-args="[&quot;Manage Users&quot;, &quot;View registered student accounts, filter by university, or manage admin roles.&quot;]" class="min-h-44 px-gutter-md rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface hover-bg-elevated d-hover-bg-elevated font-label text-label-lg inline-flex items-center gap-2 cursor-pointer" data-design-text-token="label-lg">
+              <span class="material-symbols-outlined fs-18" aria-hidden="true">manage_accounts</span>
+              <span>Manage Users</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 5 STATISTICS CARDS -->
+        <section aria-label="Platform statistics" class="grid grid-cols-1 sm-grid-cols-2 lg-grid-cols-5 gap-gutter-md">
+          <div class="p-gutter-md rounded-md border border-light-border d-border bg-light-surface-card d-bg-card flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-light-on-surface-muted d-text-muted" data-design-text-token="label-md">Total Registered Students</span>
+              <span class="w-9 h-9 rounded bg-light-sky-tint d-bg-sky text-light-on-sky-tint d-text-on-sky flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined fs-18">school</span>
+              </span>
+            </div>
+            <span class="font-display text-headline-md text-light-on-surface-card d-text-card tabular-nums" data-design-text-token="headline-md">—</span>
+            <span class="font-label text-label-sm text-success" data-design-text-token="label-sm">+8.4% vs last month</span>
+          </div>
+
+          <div class="p-gutter-md rounded-md border border-light-border d-border bg-light-surface-card d-bg-card flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-light-on-surface-muted d-text-muted" data-design-text-token="label-md">Total Opportunities</span>
+              <span class="w-9 h-9 rounded bg-light-surface-elevated d-bg-elevated text-light-primary d-text-primary flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined fs-18">work_outline</span>
+              </span>
+            </div>
+            <span class="font-display text-headline-md text-light-on-surface-card d-text-card tabular-nums" data-design-text-token="headline-md">—</span>
+            <span class="font-label text-label-sm text-light-on-surface-muted d-text-muted" data-design-text-token="label-sm">Across 6 categories</span>
+          </div>
+
+          <div class="p-gutter-md rounded-md border border-light-border d-border bg-light-surface-card d-bg-card flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-light-on-surface-muted d-text-muted" data-design-text-token="label-md">Active Opportunities</span>
+              <span class="w-9 h-9 rounded bg-light-sky-tint d-bg-sky text-success flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined fs-18">verified</span>
+              </span>
+            </div>
+            <span class="font-display text-headline-md text-light-on-surface-card d-text-card tabular-nums" data-design-text-token="headline-md">—</span>
+            <span class="font-label text-label-sm text-success" data-design-text-token="label-sm">63.7% currently open</span>
+          </div>
+
+          <div class="p-gutter-md rounded-md border border-light-border d-border bg-light-surface-card d-bg-card flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-light-on-surface-muted d-text-muted" data-design-text-token="label-md">Pending Submissions</span>
+              <span class="w-9 h-9 rounded bg-light-peach-tint d-bg-peach text-warning flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined fs-18">hourglass_top</span>
+              </span>
+            </div>
+            <span id="stat-pending-count" class="font-display text-headline-md text-light-on-surface-card d-text-card tabular-nums" data-design-text-token="headline-md">—</span>
+            <span class="font-label text-label-sm text-warning" data-design-text-token="label-sm">Needs admin review</span>
+          </div>
+
+          <div class="p-gutter-md rounded-md border border-light-border d-border bg-light-surface-card d-bg-card flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-light-on-surface-muted d-text-muted" data-design-text-token="label-md">Expired Opportunities</span>
+              <span class="w-9 h-9 rounded bg-light-surface-elevated d-bg-elevated text-light-on-surface-muted d-text-muted flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined fs-18">event_busy</span>
+              </span>
+            </div>
+            <span class="font-display text-headline-md text-light-on-surface-card d-text-card tabular-nums" data-design-text-token="headline-md">—</span>
+            <span class="font-label text-label-sm text-light-on-surface-muted d-text-muted" data-design-text-token="label-sm">Archived this term</span>
+          </div>
+        </section>
+
+        <!-- ANALYTICS CHARTS (2x2 GRID) -->
+        <section id="analytics-section" aria-label="Platform analytics" class="grid grid-cols-1 lg-grid-cols-2 gap-gutter-lg">
+
+          <!-- 1. Opportunities by Category -->
+          <article class="p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-card d-bg-card flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="font-headline text-headline-sm text-light-on-surface-card d-text-card" data-design-text-token="headline-sm">Opportunities by Category</h3>
+                <p class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">Distribution across 342 published listings</p>
+              </div>
+              <span class="px-2h py-1 rounded bg-light-surface-elevated d-bg-elevated font-label text-label-sm text-light-on-surface-muted d-text-muted" data-design-text-token="label-sm">All Time</span>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between font-label text-label-md">
+                  <span class="text-light-on-surface d-text-surface" data-design-text-token="label-md">Internships</span>
+                  <span class="text-light-on-surface-muted d-text-muted tabular-nums" data-design-text-token="label-md">130 (38%)</span>
+                </div>
+                <div class="w-full h-2h rounded-full bg-light-surface-elevated d-bg-elevated overflow-hidden">
+                  <div class="h-full rounded-full bg-light-primary d-bg-primary w-pct-38"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between font-label text-label-md">
+                  <span class="text-light-on-surface d-text-surface" data-design-text-token="label-md">Scholarships</span>
+                  <span class="text-light-on-surface-muted d-text-muted tabular-nums" data-design-text-token="label-md">82 (24%)</span>
+                </div>
+                <div class="w-full h-2h rounded-full bg-light-surface-elevated d-bg-elevated overflow-hidden">
+                  <div class="h-full rounded-full bg-muted-blue w-pct-24"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between font-label text-label-md">
+                  <span class="text-light-on-surface d-text-surface" data-design-text-token="label-md">Research Grants</span>
+                  <span class="text-light-on-surface-muted d-text-muted tabular-nums" data-design-text-token="label-md">55 (16%)</span>
+                </div>
+                <div class="w-full h-2h rounded-full bg-light-surface-elevated d-bg-elevated overflow-hidden">
+                  <div class="h-full rounded-full bg-sky-blue w-pct-16"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between font-label text-label-md">
+                  <span class="text-light-on-surface d-text-surface" data-design-text-token="label-md">Fellowships</span>
+                  <span class="text-light-on-surface-muted d-text-muted tabular-nums" data-design-text-token="label-md">38 (11%)</span>
+                </div>
+                <div class="w-full h-2h rounded-full bg-light-surface-elevated d-bg-elevated overflow-hidden">
+                  <div class="h-full rounded-full bg-success w-pct-11"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between font-label text-label-md">
+                  <span class="text-light-on-surface d-text-surface" data-design-text-token="label-md">Workshops &amp; Hackathons</span>
+                  <span class="text-light-on-surface-muted d-text-muted tabular-nums" data-design-text-token="label-md">37 (11%)</span>
+                </div>
+                <div class="w-full h-2h rounded-full bg-light-surface-elevated d-bg-elevated overflow-hidden">
+                  <div class="h-full rounded-full bg-soft-peach w-pct-11"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Student Registration Trends -->
+          <article class="p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-card d-bg-card flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="font-headline text-headline-sm text-light-on-surface-card d-text-card" data-design-text-token="headline-sm">Student Registration Trends</h3>
+                <p class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">New verified student sign-ups (Jul – Dec 2026)</p>
+              </div>
+              <span class="px-2h py-1 rounded bg-light-sky-tint d-bg-sky font-label text-label-sm text-light-on-sky-tint d-text-on-sky tabular-nums whitespace-nowrap" data-design-text-token="label-sm">+1,140 in Dec</span>
+            </div>
+
+            <div class="w-full pt-2">
+              <svg viewBox="0 0 420 160" class="w-full h-40 overflow-visible" role="img" aria-label="Line chart of student registration trends from July to December 2026">
+                <line x1="20" y1="20" x2="400" y2="20" stroke="currentColor" class="text-light-border d-text-border" stroke-dasharray="3 3"></line>
+                <line x1="20" y1="70" x2="400" y2="70" stroke="currentColor" class="text-light-border d-text-border" stroke-dasharray="3 3"></line>
+                <line x1="20" y1="120" x2="400" y2="120" stroke="currentColor" class="text-light-border d-text-border"></line>
+                <polygon points="35,105 105,90 175,68 245,58 315,38 385,22 385,120 35,120" fill="#B0CBE6" fill-opacity="0.28"></polygon>
+                <polyline fill="none" stroke="#496995" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="35,105 105,90 175,68 245,58 315,38 385,22"></polyline>
+                <circle cx="35" cy="105" r="4.5" fill="#1E3156"></circle>
+                <circle cx="105" cy="90" r="4.5" fill="#1E3156"></circle>
+                <circle cx="175" cy="68" r="4.5" fill="#1E3156"></circle>
+                <circle cx="245" cy="58" r="4.5" fill="#1E3156"></circle>
+                <circle cx="315" cy="38" r="4.5" fill="#1E3156"></circle>
+                <circle cx="385" cy="22" r="5" fill="#1F7A4D"></circle>
+                <g class="fill-current text-light-on-surface-muted d-text-muted fs-11" text-anchor="middle">
+                  <text x="35" y="142">Jul</text>
+                  <text x="105" y="142">Aug</text>
+                  <text x="175" y="142">Sep</text>
+                  <text x="245" y="142">Oct</text>
+                  <text x="315" y="142">Nov</text>
+                  <text x="385" y="142">Dec</text>
+                </g>
+              </svg>
+            </div>
+          </article>
+
+          <!-- 3. Opportunity Publishing Activity -->
+          <article class="p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-card d-bg-card flex flex-col gap-gutter-md">
+            <div class="flex flex-col sm-flex-row sm-items-center justify-between gap-2">
+              <div>
+                <h3 class="font-headline text-headline-sm text-light-on-surface-card d-text-card" data-design-text-token="headline-sm">Opportunity Publishing Activity</h3>
+                <p class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">Monthly listings published (Admin vs. Student Approved)</p>
+              </div>
+              <div class="flex items-center gap-3 font-label text-label-sm">
+                <span class="inline-flex items-center gap-1h text-light-on-surface d-text-surface" data-design-text-token="label-sm">
+                  <span class="w-2h h-2h rounded-sm bg-light-primary d-bg-primary"></span> Admin
+                </span>
+                <span class="inline-flex items-center gap-1h text-light-on-surface d-text-surface" data-design-text-token="label-sm">
+                  <span class="w-2h h-2h rounded-sm bg-sky-blue"></span> Student
+                </span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-6 gap-3 items-end h-40 pt-4 border-b border-light-border d-border pb-2">
+              <div class="flex flex-col items-center gap-1h h-full justify-end">
+                <div class="w-full max-w-32 flex items-end gap-1 h-28">
+                  <div class="w-50p rounded-t bg-light-primary d-bg-primary h-pct-55"></div>
+                  <div class="w-50p rounded-t bg-sky-blue h-pct-30"></div>
+                </div>
+                <span class="font-label text-label-sm text-light-on-surface-muted d-text-muted" data-design-text-token="label-sm">Jul</span>
+              </div>
+              <div class="flex flex-col items-center gap-1h h-full justify-end">
+                <div class="w-full max-w-32 flex items-end gap-1 h-28">
+                  <div class="w-50p rounded-t bg-light-primary d-bg-primary h-pct-68"></div>
+                  <div class="w-50p rounded-t bg-sky-blue h-pct-40"></div>
+                </div>
+                <span class="font-label text-label-sm text-light-on-surface-muted d-text-muted" data-design-text-token="label-sm">Aug</span>
+              </div>
+              <div class="flex flex-col items-center gap-1h h-full justify-end">
+                <div class="w-full max-w-32 flex items-end gap-1 h-28">
+                  <div class="w-50p rounded-t bg-light-primary d-bg-primary h-pct-85"></div>
+                  <div class="w-50p rounded-t bg-sky-blue h-pct-52"></div>
+                </div>
+                <span class="font-label text-label-sm text-light-on-surface-muted d-text-muted" data-design-text-token="label-sm">Sep</span>
+              </div>
+              <div class="flex flex-col items-center gap-1h h-full justify-end">
+                <div class="w-full max-w-32 flex items-end gap-1 h-28">
+                  <div class="w-50p rounded-t bg-light-primary d-bg-primary h-pct-72"></div>
+                  <div class="w-50p rounded-t bg-sky-blue h-pct-46"></div>
+                </div>
+                <span class="font-label text-label-sm text-light-on-surface-muted d-text-muted" data-design-text-token="label-sm">Oct</span>
+              </div>
+              <div class="flex flex-col items-center gap-1h h-full justify-end">
+                <div class="w-full max-w-32 flex items-end gap-1 h-28">
+                  <div class="w-50p rounded-t bg-light-primary d-bg-primary h-pct-90"></div>
+                  <div class="w-50p rounded-t bg-sky-blue h-pct-60"></div>
+                </div>
+                <span class="font-label text-label-sm text-light-on-surface-muted d-text-muted" data-design-text-token="label-sm">Nov</span>
+              </div>
+              <div class="flex flex-col items-center gap-1h h-full justify-end">
+                <div class="w-full max-w-32 flex items-end gap-1 h-28">
+                  <div class="w-50p rounded-t bg-light-primary d-bg-primary h-pct-96"></div>
+                  <div class="w-50p rounded-t bg-sky-blue h-pct-66"></div>
+                </div>
+                <span class="font-label text-label-sm text-light-on-surface-muted d-text-muted" data-design-text-token="label-sm">Dec</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Application Activity -->
+          <article class="p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-card d-bg-card flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="font-headline text-headline-sm text-light-on-surface-card d-text-card" data-design-text-token="headline-sm">Application Activity</h3>
+                <p class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">Student-reported funnel metrics (Last 30 days)</p>
+              </div>
+              <span class="px-2h py-1 rounded bg-light-surface-elevated d-bg-elevated font-label text-label-sm text-light-on-surface-muted d-text-muted tabular-nums" data-design-text-token="label-sm">3,840 Total</span>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              <div class="p-3 rounded border border-light-border d-border bg-light-surface d-bg-surface flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2h">
+                  <span class="w-3 h-3 rounded-full bg-periwinkle shrink-0"></span>
+                  <span class="font-title text-title-md text-light-on-surface d-text-surface" data-design-text-token="title-md">Questionnaires Started</span>
+                </div>
+                <span class="font-headline text-title-lg text-light-on-surface d-text-surface tabular-nums" data-design-text-token="title-lg">3,840</span>
+              </div>
+
+              <div class="p-3 rounded border border-light-border d-border bg-light-surface d-bg-surface flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2h">
+                  <span class="w-3 h-3 rounded-full bg-muted-blue shrink-0"></span>
+                  <span class="font-title text-title-md text-light-on-surface d-text-surface" data-design-text-token="title-md">Redirected to Official Site</span>
+                </div>
+                <span class="font-headline text-title-lg text-light-on-surface d-text-surface tabular-nums" data-design-text-token="title-lg">2,915</span>
+              </div>
+
+              <div class="p-3 rounded border border-light-border d-border bg-light-surface d-bg-surface flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2h">
+                  <span class="w-3 h-3 rounded-full bg-success shrink-0"></span>
+                  <span class="font-title text-title-md text-light-on-surface d-text-surface" data-design-text-token="title-md">Applied — Student Confirmed</span>
+                </div>
+                <span class="font-headline text-title-lg text-success tabular-nums" data-design-text-token="title-lg">2,190</span>
+              </div>
+            </div>
+          </article>
+
+        </section>
+
+        <!-- PENDING TASKS & RECENT ACTIVITY -->
+        <section class="grid grid-cols-1 lg-grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- PENDING TASKS: STUDENT SUBMISSIONS WAITING FOR REVIEW -->
+          <article id="pending-tasks" class="lg-col-span-7 p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-card d-bg-card flex flex-col gap-gutter-md">
+            <div class="flex flex-col sm-flex-row sm-items-center justify-between gap-2 pb-gutter-xs border-b border-light-border d-border">
+              <div>
+                <h3 class="font-headline text-headline-sm text-light-on-surface-card d-text-card" data-design-text-token="headline-sm">Pending Tasks — Submissions Queue</h3>
+                <p class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">Student-recommended opportunities awaiting moderation</p>
+              </div>
+              <span class="self-start sm-self-center px-2h py-1 rounded-full bg-light-peach-tint d-bg-peach font-label text-label-sm text-light-on-peach-tint d-text-on-peach tabular-nums" data-design-text-token="label-sm">—</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm" id="submissions-list">
+              <!-- Task 1 -->
+              <div class="submission-row p-gutter-md rounded border border-light-border d-border bg-light-surface d-bg-surface flex flex-col sm-flex-row sm-items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-title text-title-md text-light-on-surface d-text-surface" data-design-text-token="title-md">AI Ethics Summer Fellowship</span>
+                    <span class="px-2 py-half rounded bg-light-sky-tint d-bg-sky font-label text-label-sm text-light-on-sky-tint d-text-on-sky" data-design-text-token="label-sm">Fellowship</span>
+                  </div>
+                  <span class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">Submitted by Maya Lin • Civic AI Institute • 2h ago</span>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" data-action="approveSubmission" data-args="[&quot;$el&quot;, &quot;AI Ethics Summer Fellowship&quot;]" class="min-h-10 px-3 rounded bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary font-label text-label-md cursor-pointer" data-design-text-token="label-md">Approve</button>
+                  <button type="button" data-action="openAdminModal" data-args="[&quot;Review Submission&quot;, &quot;Inspecting AI Ethics Summer Fellowship submitted by Maya Lin (https://civicai.org/fellowship).&quot;]" class="min-h-10 px-3 rounded border border-light-border d-border bg-light-surface-card d-bg-card text-light-on-surface d-text-surface font-label text-label-md cursor-pointer" data-design-text-token="label-md">Review</button>
+                </div>
+              </div>
+
+              <!-- Task 2 -->
+              <div class="submission-row p-gutter-md rounded border border-light-border d-border bg-light-surface d-bg-surface flex flex-col sm-flex-row sm-items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-title text-title-md text-light-on-surface d-text-surface" data-design-text-token="title-md">Clean Energy Innovation Grant</span>
+                    <span class="px-2 py-half rounded bg-light-sky-tint d-bg-sky font-label text-label-sm text-light-on-sky-tint d-text-on-sky" data-design-text-token="label-sm">Scholarship</span>
+                  </div>
+                  <span class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">Submitted by Jordan Patel • GreenGrid Lab • 5h ago</span>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" data-action="approveSubmission" data-args="[&quot;$el&quot;, &quot;Clean Energy Innovation Grant&quot;]" class="min-h-10 px-3 rounded bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary font-label text-label-md cursor-pointer" data-design-text-token="label-md">Approve</button>
+                  <button type="button" data-action="openAdminModal" data-args="[&quot;Review Submission&quot;, &quot;Inspecting Clean Energy Innovation Grant submitted by Jordan Patel (https://greengridlab.edu/grants).&quot;]" class="min-h-10 px-3 rounded border border-light-border d-border bg-light-surface-card d-bg-card text-light-on-surface d-text-surface font-label text-label-md cursor-pointer" data-design-text-token="label-md">Review</button>
+                </div>
+              </div>
+
+              <!-- Task 3 -->
+              <div class="submission-row p-gutter-md rounded border border-light-border d-border bg-light-surface d-bg-surface flex flex-col sm-flex-row sm-items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-title text-title-md text-light-on-surface d-text-surface" data-design-text-token="title-md">Undergraduate Robotics Bootcamp</span>
+                    <span class="px-2 py-half rounded bg-light-sky-tint d-bg-sky font-label text-label-sm text-light-on-sky-tint d-text-on-sky" data-design-text-token="label-sm">Workshop</span>
+                  </div>
+                  <span class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">Submitted by Sofia Alvarez • RoboWorks • Yesterday</span>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" data-action="approveSubmission" data-args="[&quot;$el&quot;, &quot;Undergraduate Robotics Bootcamp&quot;]" class="min-h-10 px-3 rounded bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary font-label text-label-md cursor-pointer" data-design-text-token="label-md">Approve</button>
+                  <button type="button" data-action="openAdminModal" data-args="[&quot;Review Submission&quot;, &quot;Inspecting Undergraduate Robotics Bootcamp submitted by Sofia Alvarez (https://roboworks.io/bootcamp).&quot;]" class="min-h-10 px-3 rounded border border-light-border d-border bg-light-surface-card d-bg-card text-light-on-surface d-text-surface font-label text-label-md cursor-pointer" data-design-text-token="label-md">Review</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- RECENT ADMINISTRATIVE ACTIVITY -->
+          <article aria-label="Recent administrative activities" class="lg-col-span-5 p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-card d-bg-card flex flex-col gap-gutter-md">
+            <div class="pb-gutter-xs border-b border-light-border d-border flex items-center justify-between gap-2">
+              <h3 class="font-headline text-headline-sm text-light-on-surface-card d-text-card" data-design-text-token="headline-sm">Recent Activity</h3>
+              <span class="font-label text-label-sm text-light-on-surface-muted d-text-muted" data-design-text-token="label-sm">Audit Log</span>
+            </div>
+
+            <ul id="admin-activity-log" class="flex flex-col gap-gutter-sm">
+              <li class="flex items-start gap-gutter-sm pb-gutter-sm border-b border-light-border d-border">
+                <span class="w-8 h-8 rounded-full bg-light-sky-tint d-bg-sky text-success flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="material-symbols-outlined fs-16">check_circle</span>
+                </span>
+                <div class="flex flex-col gap-half">
+                  <span class="font-body text-body-md text-light-on-surface d-text-surface" data-design-text-token="body-md"><strong>Dr. Selamawit Tadesse</strong> published <strong>Product Design Intern — Summer 2027</strong></span>
+                  <span class="font-label text-label-sm text-light-on-surface-muted d-text-muted" data-design-text-token="label-sm">45 minutes ago</span>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-gutter-sm pb-gutter-sm border-b border-light-border d-border">
+                <span class="w-8 h-8 rounded-full bg-light-surface-elevated d-bg-elevated text-light-primary d-text-primary flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="material-symbols-outlined fs-16">edit_note</span>
+                </span>
+                <div class="flex flex-col gap-half">
+                  <span class="font-body text-body-md text-light-on-surface d-text-surface" data-design-text-token="body-md"><strong>Marcus Vance</strong> updated questionnaire criteria for <strong>FinTech Analyst Intern</strong></span>
+                  <span class="font-label text-label-sm text-light-on-surface-muted d-text-muted" data-design-text-token="label-sm">3 hours ago</span>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-gutter-sm pb-gutter-sm border-b border-light-border d-border">
+                <span class="w-8 h-8 rounded-full bg-light-peach-tint d-bg-peach text-warning flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="material-symbols-outlined fs-16">feedback</span>
+                </span>
+                <div class="flex flex-col gap-half">
+                  <span class="font-body text-body-md text-light-on-surface d-text-surface" data-design-text-token="body-md"><strong>Dr. Selamawit Tadesse</strong> requested revision on <strong>Civic Data Hackathon</strong></span>
+                  <span class="font-label text-label-sm text-light-on-surface-muted d-text-muted" data-design-text-token="label-sm">Yesterday at 4:15 PM</span>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-gutter-sm">
+                <span class="w-8 h-8 rounded-full bg-light-surface-elevated d-bg-elevated text-light-on-surface-muted d-text-muted flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="material-symbols-outlined fs-16">archive</span>
+                </span>
+                <div class="flex flex-col gap-half">
+                  <span class="font-body text-body-md text-light-on-surface d-text-surface" data-design-text-token="body-md">System archived <strong>6 expired opportunities</strong> from Fall 2026</span>
+                  <span class="font-label text-label-sm text-light-on-surface-muted d-text-muted" data-design-text-token="label-sm">Dec 20, 2026</span>
+                </div>
+              </li>
+            </ul>
+          </article>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- MOBILE SIDEBAR DRAWER -->
+  <div id="mobile-sidebar" hidden class="fixed inset-0 z-50 lg-hidden flex">
+    <div data-action="closeMobileSidebar" class="fixed inset-0 bg-overlay-dark"></div>
+    <aside aria-label="Mobile administration navigation" class="relative z-10 w-72 max-w-85vw min-h-1024 bg-light-surface-card d-bg-card border-r border-light-border d-border p-gutter-md flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span class="font-headline text-title-md text-light-on-surface d-text-surface" data-design-text-token="title-md">CampusHub Admin</span>
+          <button type="button" data-action="closeMobileSidebar" aria-label="Close navigation menu" class="w-10 h-10 rounded border border-light-border d-border flex items-center justify-center text-light-on-surface d-text-surface cursor-pointer">
+            <span class="material-symbols-outlined fs-20" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <nav class="flex flex-col gap-1">
+          <a href="#admin-main" data-action="closeMobileSidebar" class="min-h-44 px-gutter-md rounded bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary flex items-center gap-gutter-sm font-label text-label-lg" data-design-text-token="label-lg">Dashboard</a>
+          <a href="#analytics-section" data-action="closeMobileSidebar" class="min-h-44 px-gutter-md rounded text-light-on-surface d-text-surface flex items-center gap-gutter-sm font-label text-label-lg" data-design-text-token="label-lg">Opportunities</a>
+          
+          
+          <a href="#logout" data-action="logout" data-prevent="true" class="min-h-44 px-gutter-md rounded text-error flex items-center gap-gutter-sm font-label text-label-lg" data-design-text-token="label-lg">Logout</a>
+        </nav>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ADMIN ACTION MODAL -->
+  <div id="admin-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-overlay-dark">
+    <div role="dialog" aria-modal="true" aria-labelledby="admin-modal-title" class="w-full max-w-md rounded-lg border border-light-border d-border bg-light-surface-card d-bg-card p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <h3 id="admin-modal-title" class="font-headline text-headline-sm text-light-on-surface-card d-text-card" data-design-text-token="headline-sm">Admin Action</h3>
+        <button type="button" data-action="closeAdminModal" aria-label="Close dialog" class="inline-flex items-center justify-center w-10 h-10 rounded border border-light-border d-border text-light-on-surface-muted d-text-muted cursor-pointer">
+          <span class="material-symbols-outlined fs-20" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p id="admin-modal-body" class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md"></p>
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-border d-border">
+        <button type="button" data-action="closeAdminModal" class="min-h-44 px-gutter-lg rounded bg-light-primary d-bg-primary font-label text-label-lg text-light-on-primary d-text-on-primary cursor-pointer" data-design-text-token="label-lg">Done</button>
+      </div>
+    </div>
+  </div>
+
+  
+
+  <script src="js/api.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/pages/admin_dashboard.js"></script>
+</body></html>

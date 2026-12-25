@@ -1,0 +1,597 @@
+<!DOCTYPE html><html lang="en" class="dark" data-theme-pref="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Opportunity Hub — Discover Opportunities. Build Your Future.</title>
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+
+
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/theme-init.js"></script>
+</head>
+<body class="bg-light-surface d-bg-surface text-light-on-surface d-text-surface font-body antialiased selection-peach selection-navy">
+  <div class="min-h-1024 flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- HEADER -->
+    <header class="sticky top-0 z-40 border-b border-light-border d-border bg-light-surface-card d-bg-card">
+      <div class="max-w-7xl mx-auto px-gutter-md md-px-gutter-lg lg-px-gutter-xl">
+        <div class="flex items-center justify-between gap-gutter-md min-h-72">
+          <!-- Brand Logo -->
+          <a href="#home" class="flex items-center gap-gutter-sm shrink-0 fv-outline-none fv-ring-2 fv-ring-periwinkle rounded">
+            <span class="w-10 h-10 rounded-md bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 3L2 8.5L12 14L20 9.6V15.5H22V8.5L12 3Z" fill="currentColor"></path>
+                <path d="M6 12.2V16.5C6 18.4 8.7 20 12 20C15.3 20 18 18.4 18 16.5V12.2L12 15.5L6 12.2Z" fill="currentColor" fill-opacity="0.82"></path>
+                <circle cx="20.5" cy="18.5" r="2.2" fill="#FDD6CD"></circle>
+              </svg>
+            </span>
+            <span class="brand-lockup-title font-headline text-title-md text-light-on-surface d-text-surface leading-tight" data-design-text-token="title-md">Campus Opportunity Hub</span>
+          </a>
+
+          <!-- Desktop Navigation -->
+          <nav aria-label="Primary navigation" class="hidden lg-flex items-center gap-gutter-lg">
+            <a href="campushub_homepage.html" aria-current="page" class="font-label text-label-lg text-light-primary d-text-primary py-2 border-b-2 border-light-primary d-border-primary whitespace-nowrap" data-design-text-token="label-lg">Home</a>
+            <a href="campushub_explore_opportunities.html" class="font-label text-label-lg text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface py-2 transition-colors duration-state-change ease-state-change whitespace-nowrap" data-design-text-token="label-lg">Explore Opportunities</a>
+            <a href="campushub_about_us.html" class="font-label text-label-lg text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface py-2 transition-colors duration-state-change ease-state-change whitespace-nowrap" data-design-text-token="label-lg">About Us</a>
+            <a href="campushub_contact_us.html" class="font-label text-label-lg text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface py-2 transition-colors duration-state-change ease-state-change whitespace-nowrap" data-design-text-token="label-lg">Contact Us</a>
+          </nav>
+
+          <!-- Right Actions: Theme Switcher + Auth -->
+          <div class="flex items-center gap-gutter-sm">
+            <!-- Theme Switcher (Light / Dark) -->
+            <div role="group" aria-label="Theme switcher" class="hidden sm-inline-flex items-center">
+              <button type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode" class="theme-btn inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-border d-border text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface transition-colors duration-state-change ease-state-change cursor-pointer" aria-pressed="false">
+                <span class="material-symbols-outlined fs-18" aria-hidden="true">light_mode</span>
+              </button>
+            </div>
+
+            <!-- Login (Desktop/Tablet) -->
+            <a href="campushub_student_login.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button"  class="hidden md-inline-flex items-center justify-center min-h-44 px-gutter-md py-gutter-sm rounded border border-light-border d-border bg-light-surface-card d-bg-card text-light-on-surface d-text-surface hover-bg-elevated d-hover-bg-elevated fv-outline-none fv-ring-2 fv-ring-periwinkle transition-colors duration-state-change ease-state-change cursor-pointer whitespace-nowrap">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Login</span>
+            </a>
+
+            <!-- Register (Desktop/Tablet) -->
+            <a href="campushub_student_registration.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button"  class="hidden md-inline-flex items-center justify-center min-h-44 px-gutter-lg py-gutter-sm rounded bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary hover-opacity-90 fv-outline-none fv-ring-2 fv-ring-periwinkle transition-opacity duration-state-change ease-state-change cursor-pointer whitespace-nowrap">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Register</span>
+            </a>
+
+            <!-- Mobile Menu Toggle -->
+            <button type="button" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu" class="lg-hidden inline-flex items-center justify-center w-11 h-11 rounded border border-light-border d-border bg-light-surface-card d-bg-card text-light-on-surface d-text-surface hover-bg-elevated d-hover-bg-elevated cursor-pointer">
+              <span class="material-symbols-outlined fs-22" aria-hidden="true">menu</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile / Tablet Navigation Drawer -->
+        <div id="mobile-menu" hidden class="lg-hidden pb-gutter-lg pt-gutter-sm border-t border-light-border d-border flex flex-col gap-gutter-sm">
+          <nav aria-label="Mobile navigation" class="flex flex-col gap-gutter-xs">
+            <a href="campushub_homepage.html" aria-current="page" class="min-h-44 flex items-center px-gutter-md rounded bg-light-surface-elevated d-bg-elevated font-label text-label-lg text-light-primary d-text-primary" data-design-text-token="label-lg">Home</a>
+            <a href="campushub_explore_opportunities.html" class="min-h-44 flex items-center px-gutter-md rounded hover-bg-elevated d-hover-bg-elevated font-label text-label-lg text-light-on-surface d-text-surface" data-design-text-token="label-lg">Explore Opportunities</a>
+            <a href="campushub_about_us.html" class="min-h-44 flex items-center px-gutter-md rounded hover-bg-elevated d-hover-bg-elevated font-label text-label-lg text-light-on-surface d-text-surface" data-design-text-token="label-lg">About Us</a>
+            <a href="campushub_contact_us.html" class="min-h-44 flex items-center px-gutter-md rounded hover-bg-elevated d-hover-bg-elevated font-label text-label-lg text-light-on-surface d-text-surface" data-design-text-token="label-lg">Contact Us</a>
+          </nav>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-border d-border">
+            <div role="group" aria-label="Mobile theme switcher" class="inline-flex items-center">
+              <button type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode" class="theme-btn inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-border d-border text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface transition-colors duration-state-change ease-state-change cursor-pointer" aria-pressed="false">
+                <span class="material-symbols-outlined fs-16" aria-hidden="true">light_mode</span>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm w-full sm-w-auto">
+              <a href="campushub_student_login.html" type="button"  class="flex-1 sm-flex-initial min-h-44 px-gutter-md rounded border border-light-border d-border bg-light-surface-card d-bg-card font-label text-label-lg text-light-on-surface d-text-surface cursor-pointer" data-design-text-token="label-lg">Login</a>
+              <a href="campushub_student_registration.html" type="button"  class="flex-1 sm-flex-initial min-h-44 px-gutter-lg rounded bg-light-primary d-bg-primary font-label text-label-lg text-light-on-primary d-text-on-primary cursor-pointer" data-design-text-token="label-lg">Register</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="home" class="flex-1">
+
+      <!-- HERO SECTION -->
+      <section class="border-b border-light-border d-border bg-light-surface d-bg-surface">
+        <div class="max-w-7xl mx-auto px-gutter-md md-px-gutter-lg lg-px-gutter-xl py-12 lg-py-16">
+          <div class="max-w-4xl mx-auto flex flex-col gap-gutter-lg">
+            <!-- Hero Copy & Search -->
+            <div class="flex flex-col items-center text-center gap-gutter-md">
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md-text-display-lg text-light-on-surface d-text-surface text-balance">Discover Opportunities. Build Your Future.</h1>
+              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-muted d-text-muted max-w-prose mx-auto text-pretty">Your gateway to internships, scholarships, jobs, training programs, and competitions. Find opportunities that move your future forward.</p>
+            </div>
+
+            <!-- Large Search Bar -->
+            <form id="hero-search-form" data-submit-action="handleHeroSearch" data-submit-args="[&quot;$event&quot;]" class="p-gutter-sm rounded-lg border border-light-border d-border bg-light-surface-card d-bg-card">
+              <div class="grid grid-cols-1 md-grid-cols-12 gap-gutter-sm items-center">
+                <!-- Keyword Input -->
+                <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="md-col-span-10 relative flex items-center">
+                  <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Search opportunities</span>
+                  <span class="material-symbols-outlined fs-20 text-light-on-surface-muted d-text-muted absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+                  <input id="search-keyword" type="search" placeholder="Role, scholarship, or keyword" class="w-full min-h-48 pl-10 pr-gutter-md py-gutter-sm rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface placeholder-muted d-placeholder-muted focus-outline-none focus-ring-2 focus-ring-periwinkle font-body text-body-md">
+                </label>
+
+                <!-- Search Button -->
+                <div class="md-col-span-2">
+                  <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-xs min-h-48 px-gutter-md py-gutter-sm rounded bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary hover-opacity-90 fv-outline-none fv-ring-2 fv-ring-periwinkle transition-opacity duration-state-change ease-state-change cursor-pointer">
+                    <span class="material-symbols-outlined fs-20" aria-hidden="true">search</span>
+                    <span class="font-label text-label-lg" data-design-text-token="label-lg">Search</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- OPPORTUNITY CATEGORIES -->
+      <section class="py-14 lg-py-16 bg-light-surface-card d-bg-card border-b border-light-border d-border">
+        <div class="max-w-7xl mx-auto px-gutter-md md-px-gutter-lg lg-px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md-flex-row md-items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-lg text-light-on-surface d-text-surface text-balance" data-design-text-token="headline-lg">Explore by Category</h2>
+              <p class="font-body text-body-lg text-light-on-surface-muted d-text-muted max-w-prose" data-design-text-token="body-lg">Browse six curated pathways built for university students—no account required to explore.</p>
+            </div>
+            <button type="button" data-action="filterByCategory" data-args="[&quot;All&quot;]" class="self-start md-self-auto inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary d-text-primary hover-underline cursor-pointer" data-design-text-token="label-lg">
+              <span>View all opportunities</span>
+              <span class="material-symbols-outlined fs-18" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm-grid-cols-2 lg-grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Category 1: Internships -->
+            <a href="#explore" data-action="filterByCategory" data-args="[&quot;Internships&quot;]" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md border border-light-border d-border bg-light-surface d-bg-surface hover-bg-elevated d-hover-bg-elevated fv-outline-none fv-ring-2 fv-ring-periwinkle transition-colors duration-surface-enter ease-surface-enter">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="w-11 h-11 rounded bg-light-peach-tint d-bg-peach text-light-on-peach-tint d-text-on-peach flex items-center justify-center">
+                  <span class="material-symbols-outlined fs-22" aria-hidden="true">work_outline</span>
+                </div>
+                <h3 class="font-title text-title-lg text-light-on-surface d-text-surface" data-design-text-token="title-lg">Internships</h3>
+                <p class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">Paid summer and semester-long placements with vetted employers.</p>
+              </div>
+              <span class="font-label text-label-md text-light-primary d-text-primary tabular-nums" data-design-text-token="label-md">142 open roles</span>
+            </a>
+
+            <!-- Category 2: Scholarships -->
+            <a href="#explore" data-action="filterByCategory" data-args="[&quot;Scholarships&quot;]" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md border border-light-border d-border bg-light-surface d-bg-surface hover-bg-elevated d-hover-bg-elevated fv-outline-none fv-ring-2 fv-ring-periwinkle transition-colors duration-surface-enter ease-surface-enter">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="w-11 h-11 rounded bg-light-sky-tint d-bg-sky text-light-on-sky-tint d-text-on-sky flex items-center justify-center">
+                  <span class="material-symbols-outlined fs-22" aria-hidden="true">school</span>
+                </div>
+                <h3 class="font-title text-title-lg text-light-on-surface d-text-surface" data-design-text-token="title-lg">Scholarships</h3>
+                <p class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">Merit grants, research stipends, and tuition awards across disciplines.</p>
+              </div>
+              <span class="font-label text-label-md text-light-primary d-text-primary tabular-nums" data-design-text-token="label-md">68 active awards</span>
+            </a>
+
+            <!-- Category 3: Jobs -->
+            <a href="#explore" data-action="filterByCategory" data-args="[&quot;Jobs&quot;]" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md border border-light-border d-border bg-light-surface d-bg-surface hover-bg-elevated d-hover-bg-elevated fv-outline-none fv-ring-2 fv-ring-periwinkle transition-colors duration-surface-enter ease-surface-enter">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="w-11 h-11 rounded bg-light-peach-tint d-bg-peach text-light-on-peach-tint d-text-on-peach flex items-center justify-center">
+                  <span class="material-symbols-outlined fs-22" aria-hidden="true">badge</span>
+                </div>
+                <h3 class="font-title text-title-lg text-light-on-surface d-text-surface" data-design-text-token="title-lg">Jobs</h3>
+                <p class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">Part-time campus positions, co-ops, and new-grad full-time roles.</p>
+              </div>
+              <span class="font-label text-label-md text-light-primary d-text-primary tabular-nums" data-design-text-token="label-md">95 open roles</span>
+            </a>
+
+            <!-- Category 4: Training Programs -->
+            <a href="#explore" data-action="filterByCategory" data-args="[&quot;Training Programs&quot;]" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md border border-light-border d-border bg-light-surface d-bg-surface hover-bg-elevated d-hover-bg-elevated fv-outline-none fv-ring-2 fv-ring-periwinkle transition-colors duration-surface-enter ease-surface-enter">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="w-11 h-11 rounded bg-light-sky-tint d-bg-sky text-light-on-sky-tint d-text-on-sky flex items-center justify-center">
+                  <span class="material-symbols-outlined fs-22" aria-hidden="true">model_training</span>
+                </div>
+                <h3 class="font-title text-title-lg text-light-on-surface d-text-surface" data-design-text-token="title-lg">Training Programs</h3>
+                <p class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">Bootcamps, leadership fellowships, and certified skill accelerators.</p>
+              </div>
+              <span class="font-label text-label-md text-light-primary d-text-primary tabular-nums" data-design-text-token="label-md">34 cohorts</span>
+            </a>
+
+            <!-- Category 5: Competitions -->
+            <a href="#explore" data-action="filterByCategory" data-args="[&quot;Competitions&quot;]" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md border border-light-border d-border bg-light-surface d-bg-surface hover-bg-elevated d-hover-bg-elevated fv-outline-none fv-ring-2 fv-ring-periwinkle transition-colors duration-surface-enter ease-surface-enter">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="w-11 h-11 rounded bg-light-peach-tint d-bg-peach text-light-on-peach-tint d-text-on-peach flex items-center justify-center">
+                  <span class="material-symbols-outlined fs-22" aria-hidden="true">emoji_events</span>
+                </div>
+                <h3 class="font-title text-title-lg text-light-on-surface d-text-surface" data-design-text-token="title-lg">Competitions</h3>
+                <p class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">Case challenges, hackathons, and venture pitch prizes.</p>
+              </div>
+              <span class="font-label text-label-md text-light-primary d-text-primary tabular-nums" data-design-text-token="label-md">27 challenges</span>
+            </a>
+
+            <!-- Category 6: Events -->
+            <a href="#explore" data-action="filterByCategory" data-args="[&quot;Events&quot;]" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md border border-light-border d-border bg-light-surface d-bg-surface hover-bg-elevated d-hover-bg-elevated fv-outline-none fv-ring-2 fv-ring-periwinkle transition-colors duration-surface-enter ease-surface-enter">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="w-11 h-11 rounded bg-light-sky-tint d-bg-sky text-light-on-sky-tint d-text-on-sky flex items-center justify-center">
+                  <span class="material-symbols-outlined fs-22" aria-hidden="true">calendar_month</span>
+                </div>
+                <h3 class="font-title text-title-lg text-light-on-surface d-text-surface" data-design-text-token="title-lg">Events</h3>
+                <p class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">Career fairs, alumni panels, and employer info sessions.</p>
+              </div>
+              <span class="font-label text-label-md text-light-primary d-text-primary tabular-nums" data-design-text-token="label-md">51 upcoming</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURED OPPORTUNITIES -->
+      <section id="explore" class="py-14 lg-py-16 bg-light-surface d-bg-surface border-b border-light-border d-border">
+        <div class="max-w-7xl mx-auto px-gutter-md md-px-gutter-lg lg-px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md-flex-row md-items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-lg text-light-on-surface d-text-surface text-balance" data-design-text-token="headline-lg">Featured Opportunities</h2>
+              <p id="results-summary" class="font-body text-body-lg text-light-on-surface-muted d-text-muted" data-design-text-token="body-lg">Showing 9 curated opportunities open for applications across Ethiopia.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Filter featured opportunities">
+              <button type="button" data-filter-btn="All" data-action="filterByCategory" data-args="[&quot;All&quot;]" class="filter-pill min-h-40 px-gutter-md rounded-full border border-light-primary d-border-primary bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary font-label text-label-md cursor-pointer" data-design-text-token="label-md">All</button>
+              <button type="button" data-filter-btn="Internships" data-action="filterByCategory" data-args="[&quot;Internships&quot;]" class="filter-pill min-h-40 px-gutter-md rounded-full border border-light-border d-border bg-light-surface-card d-bg-card text-light-on-surface d-text-surface hover-bg-elevated d-hover-bg-elevated font-label text-label-md cursor-pointer" data-design-text-token="label-md">Internships</button>
+              <button type="button" data-filter-btn="Scholarships" data-action="filterByCategory" data-args="[&quot;Scholarships&quot;]" class="filter-pill min-h-40 px-gutter-md rounded-full border border-light-border d-border bg-light-surface-card d-bg-card text-light-on-surface d-text-surface hover-bg-elevated d-hover-bg-elevated font-label text-label-md cursor-pointer" data-design-text-token="label-md">Scholarships</button>
+              <button type="button" data-filter-btn="Jobs" data-action="filterByCategory" data-args="[&quot;Jobs&quot;]" class="filter-pill min-h-40 px-gutter-md rounded-full border border-light-border d-border bg-light-surface-card d-bg-card text-light-on-surface d-text-surface hover-bg-elevated d-hover-bg-elevated font-label text-label-md cursor-pointer" data-design-text-token="label-md">Jobs</button>
+              <button type="button" data-filter-btn="Competitions" data-action="filterByCategory" data-args="[&quot;Competitions&quot;]" class="filter-pill min-h-40 px-gutter-md rounded-full border border-light-border d-border bg-light-surface-card d-bg-card text-light-on-surface d-text-surface hover-bg-elevated d-hover-bg-elevated font-label text-label-md cursor-pointer" data-design-text-token="label-md">Competitions</button>
+            </div>
+          </div>
+
+          <!-- Opportunity Cards Grid -->
+          <div id="opportunities-grid" class="grid grid-cols-1 md-grid-cols-2 lg-grid-cols-3 gap-gutter-lg items-stretch">
+
+            <!-- Card 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Internships" data-location="Hawassa University IoT Campus, Hawassa" data-title="Software & Product Design Intern" data-org="Sidama Tech Hub" class="opportunity-card h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-card d-bg-card hover-bg-elevated d-hover-bg-elevated transition-colors duration-surface-enter ease-surface-enter">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <div class="w-11 h-11 rounded bg-light-surface-elevated d-bg-elevated border border-light-border d-border flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined fs-22 text-light-primary d-text-primary" aria-hidden="true">design_services</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <h3 class="font-title text-title-md text-light-on-surface-card d-text-card" data-design-text-token="title-md">Software &amp; Product Design Intern</h3>
+                      <p class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">Sidama Tech Hub</p>
+                    </div>
+                  </div>
+                  <button type="button" data-action="toggleSave" data-args="[&quot;$el&quot;]" aria-label="Save Software &amp; Product Design Intern" aria-pressed="false" class="save-btn inline-flex items-center justify-center w-10 h-10 rounded text-light-on-surface-muted d-text-muted hover-text-primary d-hover-text-primary cursor-pointer shrink-0">
+                    <span class="material-symbols-outlined fs-22" aria-hidden="true">bookmark_border</span>
+                  </button>
+                </header>
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span class="inline-flex items-center px-2h py-1 rounded-full bg-light-sky-tint d-bg-sky text-light-on-sky-tint d-text-on-sky font-label text-label-md" data-design-text-token="label-md">Internships</span>
+                  <span class="inline-flex items-center gap-1 font-label text-label-md text-light-on-surface-muted d-text-muted" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined fs-16" aria-hidden="true">location_on</span>Hawassa University IoT Campus
+                  </span>
+                  <span class="inline-flex items-center gap-1 font-label text-label-md text-light-on-surface-muted d-text-muted tabular-nums" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined fs-16" aria-hidden="true">event</span>Mar 15, 2027
+                  </span>
+                </div>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-border d-border flex items-center justify-end">
+                <button type="button" data-action="openDetailsModal" data-args="[&quot;Software & Product Design Intern&quot;, &quot;Sidama Tech Hub&quot;, &quot;Internships&quot;, &quot;Hawassa University IoT Campus, Hawassa&quot;, &quot;Mar 15, 2027&quot;, &quot;Open to 3rd and 4th year students in Software Engineering, Computer Science, or Information Systems with 2+ portfolio projects.&quot;, &quot;Paid 12-week internship (ETB 12,000/month stipend) with mentorship from senior product designers in Hawassa.&quot;]" class="inline-flex items-center justify-center min-h-44 px-gutter-md py-gutter-xs rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface hover-bg-primary hover-text-on-primary d-hover-bg-primary d-hover-text-on-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">View Details</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Card 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Scholarships" data-location="Addis Ababa University (6 Kilo), Addis Ababa" data-title="Ethiopian STEM Excellence Scholarship" data-org="Ethiopian STEM Foundation" class="opportunity-card h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-card d-bg-card hover-bg-elevated d-hover-bg-elevated transition-colors duration-surface-enter ease-surface-enter">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <div class="w-11 h-11 rounded bg-light-surface-elevated d-bg-elevated border border-light-border d-border flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined fs-22 text-light-primary d-text-primary" aria-hidden="true">science</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <h3 class="font-title text-title-md text-light-on-surface-card d-text-card" data-design-text-token="title-md">Ethiopian STEM Fellowship</h3>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-border d-border flex items-center justify-end">
+                <button type="button" data-action="openDetailsModal" data-args="[&quot;Ethiopian STEM Fellowship&quot;, &quot;Ethiopian STEM Foundation&quot;, &quot;Scholarships&quot;, &quot;Addis Ababa University (6 Kilo), Addis Ababa&quot;, &quot;Apr 01, 2027&quot;, &quot;Minimum 3.3 CGPA, enrolled full-time in an accredited Ethiopian university STEM degree, one faculty recommendation letter.&quot;, &quot;Provides ETB 150,000 annual research stipend, laptop support, and lab access across AAU, HU, ASTU, and BDU.&quot;]" class="inline-flex items-center justify-center min-h-44 px-gutter-md py-gutter-xs rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface hover-bg-primary hover-text-on-primary d-hover-bg-primary d-hover-text-on-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">View Details</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Card 3 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Jobs" data-location="Addis Ababa, Ethiopia" data-title="Junior Financial & FinTech Analyst" data-org="Awash Innovation Bank" class="opportunity-card h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-card d-bg-card hover-bg-elevated d-hover-bg-elevated transition-colors duration-surface-enter ease-surface-enter">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <div class="w-11 h-11 rounded bg-light-surface-elevated d-bg-elevated border border-light-border d-border flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined fs-22 text-light-primary d-text-primary" aria-hidden="true">analytics</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <h3 class="font-title text-title-md text-light-on-surface-card d-text-card" data-design-text-token="title-md">Junior FinTech Analyst</h3>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-border d-border flex items-center justify-end">
+                <button type="button" data-action="openDetailsModal" data-args="[&quot;Junior FinTech Analyst&quot;, &quot;Awash Innovation Bank&quot;, &quot;Jobs&quot;, &quot;Addis Ababa, Ethiopia&quot;, &quot;Feb 28, 2027&quot;, &quot;Graduating Class of 2027 in Economics, Finance, Accounting, or Computer Science. Strong analytical skills preferred.&quot;, &quot;Full-time rotational analyst position at Awash HQ in Addis Ababa with housing allowance and health coverage.&quot;]" class="inline-flex items-center justify-center min-h-44 px-gutter-md py-gutter-xs rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface hover-bg-primary hover-text-on-primary d-hover-bg-primary d-hover-text-on-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">View Details</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Card 4 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Training Programs" data-location="Hawassa University Main Campus, Hawassa" data-title="Cloud & DevOps Accelerator" data-org="Hawassa Digital Academy" class="opportunity-card h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-card d-bg-card hover-bg-elevated d-hover-bg-elevated transition-colors duration-surface-enter ease-surface-enter">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <div class="w-11 h-11 rounded bg-light-surface-elevated d-bg-elevated border border-light-border d-border flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined fs-22 text-light-primary d-text-primary" aria-hidden="true">cloud_done</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <h3 class="font-title text-title-md text-light-on-surface-card d-text-card" data-design-text-token="title-md">Cloud &amp; DevOps Accelerator</h3>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-border d-border flex items-center justify-end">
+                <button type="button" data-action="openDetailsModal" data-args="[&quot;Cloud & DevOps Accelerator&quot;, &quot;Hawassa Digital Academy&quot;, &quot;Training Programs&quot;, &quot;Hawassa University Main Campus, Hawassa&quot;, &quot;Mar 22, 2027&quot;, &quot;Open to all enrolled university students with basic Python or JavaScript experience.&quot;, &quot;Free 8-week hybrid cohort hosted at Hawassa University Main Campus with certification voucher upon completion.&quot;]" class="inline-flex items-center justify-center min-h-44 px-gutter-md py-gutter-xs rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface hover-bg-primary hover-text-on-primary d-hover-bg-primary d-hover-text-on-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">View Details</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Card 5 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Competitions" data-location="ASTU, Adama" data-title="Ethiopia CivicTech Hackathon" data-org="Adama Science &amp; Tech Lab" class="opportunity-card h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-card d-bg-card hover-bg-elevated d-hover-bg-elevated transition-colors duration-surface-enter ease-surface-enter">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <div class="w-11 h-11 rounded bg-light-surface-elevated d-bg-elevated border border-light-border d-border flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined fs-22 text-light-primary d-text-primary" aria-hidden="true">emoji_events</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <h3 class="font-title text-title-md text-light-on-surface-card d-text-card" data-design-text-token="title-md">Ethiopia CivicTech Hackathon</h3>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-border d-border flex items-center justify-end">
+                <button type="button" data-action="openDetailsModal" data-args="[&quot;Ethiopia CivicTech Hackathon&quot;, &quot;ASTU Innovation Hub&quot;, &quot;Competitions&quot;, &quot;Adama Science & Technology University (ASTU), Adama&quot;, &quot;Apr 12, 2027&quot;, &quot;Teams of 2–4 currently enrolled undergraduate or graduate students from any Ethiopian university.&quot;, &quot;48-hour inter-university hackathon in Adama with travel stipends for Hawassa, Bahir Dar, and Jimma teams and ETB 250,000 prize pool.&quot;]" class="inline-flex items-center justify-center min-h-44 px-gutter-md py-gutter-xs rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface hover-bg-primary hover-text-on-primary d-hover-bg-primary d-hover-text-on-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">View Details</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Card 6 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Events" data-location="Hawassa University Main Campus, Hawassa" data-title="Annual Career &amp; Research Fair" data-org="Hawassa University Career Center" class="opportunity-card h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-card d-bg-card hover-bg-elevated d-hover-bg-elevated transition-colors duration-surface-enter ease-surface-enter">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <div class="w-11 h-11 rounded bg-light-surface-elevated d-bg-elevated border border-light-border d-border flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined fs-22 text-light-primary d-text-primary" aria-hidden="true">groups</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <h3 class="font-title text-title-md text-light-on-surface-card d-text-card" data-design-text-token="title-md">Annual Career &amp; Research Fair</h3>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-border d-border flex items-center justify-end">
+                <button type="button" data-action="openDetailsModal" data-args="[&quot;Annual Career & Research Fair&quot;, &quot;Hawassa University Career Center&quot;, &quot;Events&quot;, &quot;Hawassa University Main Campus, Hawassa&quot;, &quot;Feb 18, 2027&quot;, &quot;Open to all Hawassa University students across Main, IoT, Referral, Agri, and Wondo Genet campuses.&quot;, &quot;In-person networking fair featuring CV clinics, mock interviews, and direct internship sign-ups.&quot;]" class="inline-flex items-center justify-center min-h-44 px-gutter-md py-gutter-xs rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface hover-bg-primary hover-text-on-primary d-hover-bg-primary d-hover-text-on-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">View Details</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Card 7 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Internships" data-location="Hawassa University Referral Campus, Hawassa" data-title="Public Health &amp; Clinical Data Intern" data-org="Hawassa Referral Research Unit" class="opportunity-card h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-card d-bg-card hover-bg-elevated d-hover-bg-elevated transition-colors duration-surface-enter ease-surface-enter">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <div class="w-11 h-11 rounded bg-light-surface-elevated d-bg-elevated border border-light-border d-border flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined fs-22 text-light-primary d-text-primary" aria-hidden="true">medical_services</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <h3 class="font-title text-title-md text-light-on-surface-card d-text-card" data-design-text-token="title-md">Public Health Data Intern</h3>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-border d-border flex items-center justify-end">
+                <button type="button" data-action="openDetailsModal" data-args="[&quot;Public Health Data Intern&quot;, &quot;Hawassa Referral Research Unit&quot;, &quot;Internships&quot;, &quot;Hawassa University Referral Campus, Hawassa&quot;, &quot;Mar 28, 2027&quot;, &quot;Open to Health Informatics, Public Health, Statistics, or Nursing students at Hawassa University or Jimma University.&quot;, &quot;Hands-on clinical data analysis internship with faculty supervision and co-authorship opportunities.&quot;]" class="inline-flex items-center justify-center min-h-44 px-gutter-md py-gutter-xs rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface hover-bg-primary hover-text-on-primary d-hover-bg-primary d-hover-text-on-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">View Details</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Card 8 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Scholarships" data-location="Wondo Genet Campus, Hawassa University" data-title="AgriTech &amp; Forestry Innovation Grant" data-org="Wondo Genet Research Center" class="opportunity-card h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-card d-bg-card hover-bg-elevated d-hover-bg-elevated transition-colors duration-surface-enter ease-surface-enter">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <div class="w-11 h-11 rounded bg-light-surface-elevated d-bg-elevated border border-light-border d-border flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined fs-22 text-light-primary d-text-primary" aria-hidden="true">eco</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <h3 class="font-title text-title-md text-light-on-surface-card d-text-card" data-design-text-token="title-md">AgriTech &amp; Forestry Grant</h3>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-border d-border flex items-center justify-end">
+                <button type="button" data-action="openDetailsModal" data-args="[&quot;AgriTech & Forestry Grant&quot;, &quot;Wondo Genet Research Center&quot;, &quot;Scholarships&quot;, &quot;Hawassa University Wondo Genet Campus&quot;, &quot;Apr 20, 2027&quot;, &quot;Open to Agriculture, Forestry, Environmental Science, and Agribusiness students in Ethiopian universities.&quot;, &quot;Covers ETB 90,000 in field equipment, soil testing, and thesis publication support.&quot;]" class="inline-flex items-center justify-center min-h-44 px-gutter-md py-gutter-xs rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface hover-bg-primary hover-text-on-primary d-hover-bg-primary d-hover-text-on-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">View Details</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Card 9 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Events" data-location="Bahir Dar University, Bahir Dar" data-title="Nile Basin Water &amp; Energy Summit" data-org="Bahir Dar University IoT" class="opportunity-card h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-card d-bg-card hover-bg-elevated d-hover-bg-elevated transition-colors duration-surface-enter ease-surface-enter">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <div class="w-11 h-11 rounded bg-light-surface-elevated d-bg-elevated border border-light-border d-border flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined fs-22 text-light-primary d-text-primary" aria-hidden="true">water_drop</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <h3 class="font-title text-title-md text-light-on-surface-card d-text-card" data-design-text-token="title-md">Water &amp; Energy Student Summit</h3>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-border d-border flex items-center justify-end">
+                <button type="button" data-action="openDetailsModal" data-args="[&quot;Water & Energy Student Summit&quot;, &quot;Bahir Dar University (BiT)&quot;, &quot;Events&quot;, &quot;Bahir Dar, Ethiopia&quot;, &quot;May 05, 2027&quot;, &quot;Open to Civil, Water, Electrical, and Mechanical Engineering students across all Ethiopian public universities.&quot;, &quot;Two-day symposium at Bahir Dar Institute of Technology featuring poster sessions and industry panels.&quot;]" class="inline-flex items-center justify-center min-h-44 px-gutter-md py-gutter-xs rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface hover-bg-primary hover-text-on-primary d-hover-bg-primary d-hover-text-on-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">View Details</span>
+                </button>
+              </footer>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section id="how-it-works" class="py-14 lg-py-16 bg-light-surface-card d-bg-card border-b border-light-border d-border">
+        <div class="max-w-7xl mx-auto px-gutter-md md-px-gutter-lg lg-px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs max-w-2xl">
+            <h2 class="font-headline text-headline-lg text-light-on-surface d-text-surface text-balance" data-design-text-token="headline-lg">How It Works</h2>
+            <p class="font-body text-body-lg text-light-on-surface-muted d-text-muted" data-design-text-token="body-lg">From open discovery to verified applications in four straightforward steps.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm-grid-cols-2 lg-grid-cols-4 gap-gutter-lg items-stretch">
+            <!-- Step 1 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-md border border-light-border d-border bg-light-surface d-bg-surface">
+              <div class="w-11 h-11 rounded bg-light-sky-tint d-bg-sky text-light-on-sky-tint d-text-on-sky flex items-center justify-center">
+                <span class="material-symbols-outlined fs-22" aria-hidden="true">travel_explore</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface d-text-surface" data-design-text-token="title-lg">Discover opportunities</h3>
+                <p class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">Search and filter internships, scholarships, jobs, and events without creating an account.</p>
+              </div>
+            </article>
+
+            <!-- Step 2 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-md border border-light-border d-border bg-light-surface d-bg-surface">
+              <div class="w-11 h-11 rounded bg-light-peach-tint d-bg-peach text-light-on-peach-tint d-text-on-peach flex items-center justify-center">
+                <span class="material-symbols-outlined fs-22" aria-hidden="true">fact_check</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface d-text-surface" data-design-text-token="title-lg">Explore eligibility requirements</h3>
+                <p class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">Review academic standing, GPA, major, and deadline criteria upfront before you apply.</p>
+              </div>
+            </article>
+
+            <!-- Step 3 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-md border border-light-border d-border bg-light-surface d-bg-surface">
+              <div class="w-11 h-11 rounded bg-light-sky-tint d-bg-sky text-light-on-sky-tint d-text-on-sky flex items-center justify-center">
+                <span class="material-symbols-outlined fs-22" aria-hidden="true">assignment_turned_in</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface d-text-surface" data-design-text-token="title-lg">Complete the opportunity questionnaire</h3>
+                <p class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">Answer a quick readiness check to confirm your fit and prepare required materials.</p>
+              </div>
+            </article>
+
+            <!-- Step 4 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-md border border-light-border d-border bg-light-surface d-bg-surface">
+              <div class="w-11 h-11 rounded bg-light-peach-tint d-bg-peach text-light-on-peach-tint d-text-on-peach flex items-center justify-center">
+                <span class="material-symbols-outlined fs-22" aria-hidden="true">open_in_new</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface d-text-surface" data-design-text-token="title-lg">Apply through the official organization website</h3>
+                <p class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">Submit your application directly on the verified host organization&#39;s portal.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CALL TO ACTION -->
+      <section class="py-14 lg-py-16 bg-light-surface d-bg-surface">
+        <div class="max-w-7xl mx-auto px-gutter-md md-px-gutter-lg lg-px-gutter-xl">
+          <div class="rounded-xl p-gutter-xl md-p-12 bg-deep-navy text-light-on-primary border border-light-border d-border flex flex-col lg-flex-row lg-items-center justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm max-w-2xl">
+              <h2 class="font-headline text-headline-lg text-light-on-primary text-balance" data-design-text-token="headline-lg">Your Next Opportunity Starts Here.</h2>
+              <p class="font-body text-body-lg text-sky-blue text-pretty" data-design-text-token="body-lg">
+                Browsing is always open. Sign in or register to save opportunities, track deadlines, and receive personalized campus recommendations.
+              </p>
+            </div>
+            <div class="shrink-0">
+              <a href="campushub_student_registration.html" type="button"  class="inline-flex items-center justify-center min-h-48 px-gutter-xl py-gutter-sm rounded bg-soft-peach text-deep-navy hover-opacity-90 fv-outline-none fv-ring-2 fv-ring-sky transition-opacity duration-state-change ease-state-change cursor-pointer">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Create Your Account</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="contact" class="border-t border-light-border d-border bg-light-surface-card d-bg-card">
+      <div class="max-w-7xl mx-auto px-gutter-md md-px-gutter-lg lg-px-gutter-xl py-12">
+        <div class="grid grid-cols-1 sm-grid-cols-2 lg-grid-cols-12 gap-gutter-xl">
+          <!-- Brand & Description -->
+          <div class="lg-col-span-4 flex flex-col gap-gutter-md">
+            <a href="campushub_homepage.html" class="flex items-center gap-gutter-sm">
+              <span class="w-9 h-9 rounded-md bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 3L2 8.5L12 14L20 9.6V15.5H22V8.5L12 3Z" fill="currentColor"></path>
+                  <path d="M6 12.2V16.5C6 18.4 8.7 20 12 20C15.3 20 18 18.4 18 16.5V12.2L12 15.5L6 12.2Z" fill="currentColor" fill-opacity="0.82"></path>
+                  <circle cx="20.5" cy="18.5" r="2.2" fill="#FDD6CD"></circle>
+                </svg>
+              </span>
+              <span class="font-headline text-title-md text-light-on-surface d-text-surface" data-design-text-token="title-md">Campus Opportunity Hub</span>
+            </a>
+            <p class="font-body text-body-md text-light-on-surface-muted d-text-muted max-w-sm" data-design-text-token="body-md">
+              Connecting university students with verified internships, scholarships, jobs, training cohorts, and academic competitions.
+            </p>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="lg-col-span-2 flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-light-on-surface d-text-surface" data-design-text-token="title-md">Quick Links</h3>
+            <ul class="flex flex-col gap-gutter-xs">
+              <li><a href="campushub_homepage.html" class="font-body text-body-md text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface" data-design-text-token="body-md">Home</a></li>
+              <li><a href="campushub_explore_opportunities.html" class="font-body text-body-md text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface" data-design-text-token="body-md">Explore Opportunities</a></li>
+              <li><a href="campushub_about_us.html" class="font-body text-body-md text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface" data-design-text-token="body-md">About Us</a></li>
+              <li><a href="campushub_contact_us.html" class="font-body text-body-md text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface" data-design-text-token="body-md">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <!-- Categories -->
+          <div class="lg-col-span-3 flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-light-on-surface d-text-surface" data-design-text-token="title-md">Categories</h3>
+            <ul class="grid grid-cols-2 gap-x-gutter-md gap-y-gutter-xs">
+              <li><a href="#explore" data-action="filterByCategory" data-args="[&quot;Internships&quot;]" class="font-body text-body-md text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface" data-design-text-token="body-md">Internships</a></li>
+              <li><a href="#explore" data-action="filterByCategory" data-args="[&quot;Scholarships&quot;]" class="font-body text-body-md text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface" data-design-text-token="body-md">Scholarships</a></li>
+              <li><a href="#explore" data-action="filterByCategory" data-args="[&quot;Jobs&quot;]" class="font-body text-body-md text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface" data-design-text-token="body-md">Jobs</a></li>
+              <li><a href="#explore" data-action="filterByCategory" data-args="[&quot;Training Programs&quot;]" class="font-body text-body-md text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface" data-design-text-token="body-md">Training Programs</a></li>
+              <li><a href="#explore" data-action="filterByCategory" data-args="[&quot;Competitions&quot;]" class="font-body text-body-md text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface" data-design-text-token="body-md">Competitions</a></li>
+              <li><a href="#explore" data-action="filterByCategory" data-args="[&quot;Events&quot;]" class="font-body text-body-md text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface" data-design-text-token="body-md">Events</a></li>
+            </ul>
+          </div>
+
+          <!-- Contact Information -->
+          <div class="lg-col-span-3 flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-light-on-surface d-text-surface" data-design-text-token="title-md">Contact</h3>
+            <ul class="flex flex-col gap-gutter-xs">
+              <li class="flex items-center gap-gutter-xs font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">
+                <span class="material-symbols-outlined fs-18" aria-hidden="true">mail</span>
+                <span>aabdenet@gmail.com</span>
+              </li>
+              <li class="flex items-center gap-gutter-xs font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">
+                <span class="material-symbols-outlined fs-18" aria-hidden="true">location_on</span>
+                <span>Hawassa University Main Campus, Hawassa, Ethiopia</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-gutter-xl pt-gutter-lg border-t border-light-border d-border flex flex-col sm-flex-row items-center justify-between gap-gutter-sm">
+          <p class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">
+            © 2026 Campus Opportunity Hub (CampusHub). All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Opportunity Detail / Auth Modal -->
+  <div id="modal-overlay" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-overlay-dark">
+    <div role="dialog" aria-modal="true" aria-labelledby="modal-title" class="w-full max-w-lg rounded-lg border border-light-border d-border bg-light-surface-card d-bg-card p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span id="modal-badge" class="self-start inline-flex items-center px-2h py-1 rounded-full bg-light-sky-tint d-bg-sky text-light-on-sky-tint d-text-on-sky font-label text-label-md" data-design-text-token="label-md">Category</span>
+          <h3 id="modal-title" class="font-headline text-headline-sm text-light-on-surface-card d-text-card" data-design-text-token="headline-sm">Opportunity Title</h3>
+          <p id="modal-subtitle" class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">Organization</p>
+        </div>
+        <button type="button" data-action="closeModal" aria-label="Close dialog" class="inline-flex items-center justify-center w-10 h-10 rounded border border-light-border d-border text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface cursor-pointer">
+          <span class="material-symbols-outlined fs-20" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p id="modal-body" class="font-body text-body-md text-light-on-surface-card d-text-card" data-design-text-token="body-md"></p>
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-border d-border">
+        <button type="button" data-action="closeModal" class="min-h-44 px-gutter-md rounded border border-light-border d-border bg-light-surface d-bg-surface font-label text-label-lg text-light-on-surface d-text-surface cursor-pointer" data-design-text-token="label-lg">Close</button>
+        <a href="campushub_opportunity_details.html" class="inline-flex items-center justify-center min-h-44 px-gutter-lg rounded bg-light-primary d-bg-primary font-label text-label-lg text-light-on-primary d-text-on-primary cursor-pointer" data-design-text-token="label-lg">Continue to Details</a>
+      </div>
+    </div>
+  </div>
+
+
+
+  <script src="js/api.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/pages/homepage.js"></script>
+</body>
+</html>

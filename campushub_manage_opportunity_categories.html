@@ -1,0 +1,199 @@
+<!DOCTYPE html><html lang="en" class="dark" data-theme-pref="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Opportunity Categories — Campus Opportunity Hub Admin</title>
+  
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  
+  
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/theme-init.js"></script>
+</head>
+<body class="bg-light-surface d-bg-surface text-light-on-surface d-text-surface font-body antialiased selection-peach selection-navy">
+  <div class="min-h-1024 flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- DESKTOP ADMIN SIDEBAR -->
+    <aside aria-label="Administration navigation" class="hidden lg-flex lg-w-64 lg-shrink-0 min-h-1024 flex-col justify-between border-r border-light-border d-border bg-light-surface-card d-bg-card p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand -->
+        <a href="campushub_homepage.html" class="flex items-center gap-gutter-sm px-gutter-xs py-1 rounded fv-outline-none fv-ring-2 fv-ring-periwinkle">
+          <span class="w-10 h-10 rounded-md bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 3L2 8.5L12 14L20 9.6V15.5H22V8.5L12 3Z" fill="currentColor"></path>
+              <path d="M6 12.2V16.5C6 18.4 8.7 20 12 20C15.3 20 18 18.4 18 16.5V12.2L12 15.5L6 12.2Z" fill="currentColor" fill-opacity="0.82"></path>
+              <circle cx="20.5" cy="18.5" r="2.2" fill="#FDD6CD"></circle>
+            </svg>
+          </span>
+          <div class="flex flex-col min-w-0">
+            <span class="font-headline text-title-md text-light-on-surface d-text-surface leading-tight truncate" data-design-text-token="title-md">CampusHub</span>
+            <span class="font-label text-label-sm text-light-primary d-text-primary" data-design-text-token="label-sm">Admin Console</span>
+          </div>
+        </a>
+
+        <!-- Sidebar Links -->
+        <nav class="flex flex-col gap-gutter-xs">
+          <a href="campushub_admin_dashboard.html" class="min-h-44 px-gutter-md rounded text-light-on-surface-muted d-text-muted hover-bg-elevated d-hover-bg-elevated hover-text-surface d-hover-text-surface flex items-center gap-gutter-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined fs-20" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="campushub_manage_opportunities.html" class="min-h-44 px-gutter-md rounded text-light-on-surface-muted d-text-muted hover-bg-elevated d-hover-bg-elevated hover-text-surface d-hover-text-surface flex items-center gap-gutter-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined fs-20" aria-hidden="true">work</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Opportunities</span>
+          </a>
+          <a href="campushub_create_new_opportunity.html" class="min-h-44 px-gutter-md rounded text-light-on-surface-muted d-text-muted hover-bg-elevated d-hover-bg-elevated hover-text-surface d-hover-text-surface flex items-center gap-gutter-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined fs-20" aria-hidden="true">add_circle</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Add Opportunity</span>
+          </a>
+          
+          
+          <a href="#manage-categories-main" aria-current="page" class="min-h-44 px-gutter-md rounded bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined fs-20" aria-hidden="true">category</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Categories</span>
+          </a>
+          
+          
+        </nav>
+      </div>
+
+      <!-- Bottom Logout -->
+      <div class="pt-gutter-md border-t border-light-border d-border">
+        <a href="#logout" data-action="logout" data-prevent="true" class="min-h-44 px-gutter-md rounded text-error hover-bg-elevated d-hover-bg-elevated flex items-center gap-gutter-sm transition-colors duration-state-change">
+          <span class="material-symbols-outlined fs-20" aria-hidden="true">logout</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- RIGHT CONTENT SHELL -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP HEADER -->
+      <header class="sticky top-0 z-30 border-b border-light-border d-border bg-light-surface-card d-bg-card">
+        <div class="px-gutter-md md-px-gutter-lg lg-px-gutter-xl min-h-72 flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <button type="button" data-action="openMobileSidebar" aria-label="Open navigation sidebar" class="lg-hidden inline-flex items-center justify-center w-11 h-11 rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface cursor-pointer shrink-0">
+              <span class="material-symbols-outlined fs-22" aria-hidden="true">menu</span>
+            </button>
+
+            <div class="flex flex-col min-w-0">
+              <span class="font-headline text-title-md text-light-on-surface d-text-surface truncate" data-design-text-token="title-md">Manage Opportunity Categories</span>
+              <span class="font-label text-label-md text-light-on-surface-muted d-text-muted hidden sm-inline" data-design-text-token="label-md">Admin Console • Taxonomy &amp; Opportunity Classification</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <!-- Theme Switcher -->
+            <div role="group" aria-label="Theme switcher" class="inline-flex items-center">
+              <button type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode" class="theme-btn inline-flex items-center justify-center w-8 h-8 rounded-full border border-light-border d-border text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface transition-colors duration-state-change ease-state-change cursor-pointer" aria-pressed="false">
+                <span class="material-symbols-outlined fs-18" aria-hidden="true">light_mode</span>
+              </button>
+            </div>
+
+            <span class="inline-flex items-center gap-gutter-xs pl-1 pr-2h py-1 rounded-full border border-light-border d-border bg-light-surface d-bg-surface">
+              <span class="w-9 h-9 rounded-full bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary font-label text-label-md flex items-center justify-center shrink-0" data-design-text-token="label-md" data-user-initials></span>
+              <span class="hidden md-inline font-label text-label-md text-light-on-surface d-text-surface" data-design-text-token="label-md" data-user-name></span>
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main id="manage-categories-main" class="flex-1 px-gutter-md md-px-gutter-lg lg-px-gutter-xl py-8 flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto"><div id="admin-root" class="flex flex-col gap-gutter-md py-4">Loading…</div></main>
+    </div>
+  </div>
+
+  <!-- MOBILE SIDEBAR DRAWER -->
+  <div id="mobile-sidebar" hidden class="fixed inset-0 z-50 lg-hidden flex">
+    <div data-action="closeMobileSidebar" class="fixed inset-0 bg-overlay-dark"></div>
+    <aside aria-label="Mobile administration navigation" class="relative z-10 w-72 max-w-85vw min-h-1024 bg-light-surface-card d-bg-card border-r border-light-border d-border p-gutter-md flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span class="font-headline text-title-md text-light-on-surface d-text-surface" data-design-text-token="title-md">CampusHub Admin</span>
+          <button type="button" data-action="closeMobileSidebar" aria-label="Close navigation menu" class="w-10 h-10 rounded border border-light-border d-border flex items-center justify-center text-light-on-surface d-text-surface cursor-pointer">
+            <span class="material-symbols-outlined fs-20" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <nav class="flex flex-col gap-1">
+          <a href="campushub_admin_dashboard.html" class="min-h-44 px-gutter-md rounded text-light-on-surface d-text-surface flex items-center gap-gutter-sm font-label text-label-lg" data-design-text-token="label-lg">Dashboard</a>
+          <a href="campushub_manage_opportunities.html" class="min-h-44 px-gutter-md rounded text-light-on-surface d-text-surface flex items-center gap-gutter-sm font-label text-label-lg" data-design-text-token="label-lg">Opportunities</a>
+          <a href="campushub_create_new_opportunity.html" class="min-h-44 px-gutter-md rounded text-light-on-surface d-text-surface flex items-center gap-gutter-sm font-label text-label-lg" data-design-text-token="label-lg">Add Opportunity</a>
+          
+          
+          <a href="#manage-categories-main" data-action="closeMobileSidebar" class="min-h-44 px-gutter-md rounded bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary flex items-center gap-gutter-sm font-label text-label-lg" data-design-text-token="label-lg">Categories</a>
+          <a href="#logout" data-action="logout" data-prevent="true" class="min-h-44 px-gutter-md rounded text-error flex items-center gap-gutter-sm font-label text-label-lg" data-design-text-token="label-lg">Logout</a>
+        </nav>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ADD / EDIT CATEGORY MODAL -->
+  <div id="category-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-overlay-dark overflow-y-auto">
+    <div role="dialog" aria-modal="true" aria-labelledby="cat-modal-title" class="w-full max-w-lg rounded-lg border border-light-border d-border bg-light-surface-card d-bg-card p-gutter-lg flex flex-col gap-gutter-md my-auto">
+      <div class="flex items-center justify-between gap-gutter-md pb-gutter-xs border-b border-light-border d-border">
+        <h2 id="cat-modal-title" class="font-headline text-headline-sm text-light-on-surface-card d-text-card" data-design-text-token="headline-sm">Add Category</h2>
+        <button type="button" data-action="closeCategoryModal" aria-label="Close category form" class="inline-flex items-center justify-center w-10 h-10 rounded border border-light-border d-border text-light-on-surface-muted d-text-muted cursor-pointer">
+          <span class="material-symbols-outlined fs-20" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="category-form" data-submit-action="saveCategory" data-submit-args="[&quot;$event&quot;]" novalidate class="flex flex-col gap-gutter-md">
+        <!-- Category Name -->
+        <div class="flex flex-col gap-1h">
+          <label for="cat-name" class="font-label text-label-md text-light-on-surface-card d-text-card" data-design-text-token="label-md">Category Name <span class="text-error">*</span></label>
+          <input id="cat-name" type="text" maxlength="48" placeholder="e.g., Research Fellowships" class="min-h-44 px-3 rounded border border-light-border d-border bg-light-surface d-bg-surface font-body text-body-md">
+          <span id="err-cat-name" hidden class="font-label text-label-sm text-error" data-design-text-token="label-sm"></span>
+        </div>
+
+        <!-- Description -->
+        <div class="flex flex-col gap-1h">
+          <label for="cat-desc" class="font-label text-label-md text-light-on-surface-card d-text-card" data-design-text-token="label-md">Description <span class="text-error">*</span></label>
+          <textarea id="cat-desc" rows="3" maxlength="180" placeholder="Briefly describe what opportunities belong in this category..." class="p-3 rounded border border-light-border d-border bg-light-surface d-bg-surface font-body text-body-md"></textarea>
+          <span id="err-cat-desc" hidden class="font-label text-label-sm text-error" data-design-text-token="label-sm"></span>
+        </div>
+
+        <!-- Icon Selector -->
+        <div class="flex flex-col gap-1h">
+          <span class="font-label text-label-md text-light-on-surface-card d-text-card" data-design-text-token="label-md">Category Icon</span>
+          <div id="icon-picker-grid" role="radiogroup" aria-label="Select category icon" class="grid grid-cols-6 gap-2"></div>
+        </div>
+
+        <!-- Status -->
+        <div class="flex flex-col gap-1h">
+          <label for="cat-status" class="font-label text-label-md text-light-on-surface-card d-text-card" data-design-text-token="label-md">Status</label>
+          <select id="cat-status" class="min-h-44 px-3 rounded border border-light-border d-border bg-light-surface d-bg-surface font-body text-body-md">
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+        </div>
+
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-border d-border">
+          <button type="button" data-action="closeCategoryModal" class="min-h-44 px-gutter-md rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface font-label text-label-lg cursor-pointer" data-design-text-token="label-lg">Cancel</button>
+          <button type="submit" id="cat-submit-btn" class="min-h-44 px-gutter-lg rounded bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary font-label text-label-lg cursor-pointer" data-design-text-token="label-lg">Save Category</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION MODAL (ACTIVATE / DEACTIVATE / DELETE) -->
+  <div id="confirm-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-overlay-dark">
+    <div role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" class="w-full max-w-md rounded-lg border border-light-border d-border bg-light-surface-card d-bg-card p-gutter-lg flex flex-col gap-gutter-md">
+      <h3 id="confirm-modal-title" class="font-headline text-headline-sm text-light-on-surface-card d-text-card" data-design-text-token="headline-sm">Confirm Action</h3>
+      <p id="confirm-modal-desc" class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md"></p>
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-border d-border">
+        <button type="button" data-action="closeConfirmModal" class="min-h-44 px-gutter-md rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface font-label text-label-lg cursor-pointer" data-design-text-token="label-lg">Cancel</button>
+        <button type="button" id="confirm-modal-btn" data-action="executeConfirmedAction" class="min-h-44 px-gutter-lg rounded bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary font-label text-label-lg cursor-pointer" data-design-text-token="label-lg">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  
+
+  <script src="js/api.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/pages/manage_opportunity_categories.js"></script>
+</body></html>

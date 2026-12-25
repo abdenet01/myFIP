@@ -1,0 +1,200 @@
+<!DOCTYPE html><html lang="en" class="dark" data-theme-pref="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration — Campus Opportunity Hub</title>
+  
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  
+  
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/theme-init.js"></script>
+</head>
+<body class="bg-light-surface d-bg-surface text-light-on-surface d-text-surface font-body antialiased selection-peach selection-navy">
+  <div class="min-h-1024 flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- MINIMAL AUTH TOP BAR -->
+    <header class="w-full border-b border-light-border d-border bg-light-surface-card d-bg-card">
+      <div class="max-w-7xl mx-auto px-gutter-md md-px-gutter-lg lg-px-gutter-xl">
+        <div class="flex items-center justify-between gap-gutter-md min-h-72">
+          <a href="campushub_homepage.html" class="flex items-center gap-gutter-sm min-w-0 fv-outline-none fv-ring-2 fv-ring-periwinkle rounded">
+            <span class="w-10 h-10 rounded-md bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 3L2 8.5L12 14L20 9.6V15.5H22V8.5L12 3Z" fill="currentColor"></path>
+                <path d="M6 12.2V16.5C6 18.4 8.7 20 12 20C15.3 20 18 18.4 18 16.5V12.2L12 15.5L6 12.2Z" fill="currentColor" fill-opacity="0.82"></path>
+                <circle cx="20.5" cy="18.5" r="2.2" fill="#FDD6CD"></circle>
+              </svg>
+            </span>
+            <span class="brand-lockup-title font-headline text-title-md text-light-on-surface d-text-surface leading-tight truncate" data-design-text-token="title-md">Campus Opportunity Hub</span>
+          </a>
+
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <a href="campushub_explore_opportunities.html" class="hidden sm-inline-flex items-center gap-1 min-h-44 px-gutter-md rounded font-label text-label-lg text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface" data-design-text-token="label-lg">
+              <span class="material-symbols-outlined fs-18" aria-hidden="true">arrow_back</span>
+              <span>Browse Opportunities</span>
+            </a>
+
+            <!-- Theme Switcher (Light / Dark) -->
+            <div role="group" aria-label="Theme switcher" class="inline-flex items-center">
+              <button type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode" class="theme-btn inline-flex items-center justify-center w-8 h-8 rounded-full border border-light-border d-border text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface transition-colors duration-state-change ease-state-change cursor-pointer" aria-pressed="false">
+                <span class="material-symbols-outlined fs-18" aria-hidden="true">light_mode</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- CENTERED REGISTRATION CARD -->
+    <main class="flex-1 flex items-center justify-center px-gutter-md py-10 lg-py-14">
+      <section aria-label="Student registration" class="w-full max-w-lg rounded-xl border border-light-border d-border bg-light-surface-card d-bg-card overflow-hidden">
+        <div class="p-gutter-lg sm-p-gutter-xl flex flex-col gap-gutter-lg">
+
+          <!-- Branding & Title -->
+          <div class="flex flex-col items-center text-center gap-gutter-sm">
+            <span class="w-12 h-12 rounded-md bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 3L2 8.5L12 14L20 9.6V15.5H22V8.5L12 3Z" fill="currentColor"></path>
+                <path d="M6 12.2V16.5C6 18.4 8.7 20 12 20C15.3 20 18 18.4 18 16.5V12.2L12 15.5L6 12.2Z" fill="currentColor" fill-opacity="0.82"></path>
+                <circle cx="20.5" cy="18.5" r="2.2" fill="#FDD6CD"></circle>
+              </svg>
+            </span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface-card d-text-card text-balance">Create Your Student Account</h1>
+              
+            </div>
+          </div>
+
+          <!-- Success Feedback Banner -->
+          <div id="reg-success" role="status" hidden class="p-gutter-md rounded border border-success bg-light-surface-elevated d-bg-elevated flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined fs-20 text-success mt-half shrink-0" aria-hidden="true">check_circle</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-title text-title-md text-light-on-surface d-text-surface" data-design-text-token="title-md">Account created</p>
+              <p class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">Welcome to CampusHub! You can now save opportunities and complete readiness questionnaires.</p>
+            </div>
+          </div>
+
+          <!-- Form Error Summary Banner -->
+          <div id="reg-error-banner" role="alert" hidden class="p-gutter-md rounded border border-error bg-light-surface-elevated d-bg-elevated flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined fs-20 text-error mt-half shrink-0" aria-hidden="true">error</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-title text-title-md text-light-on-surface d-text-surface" data-design-text-token="title-md">Please check the highlighted fields</p>
+              <p class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">Fix the validation errors below before creating your account.</p>
+            </div>
+          </div>
+
+          <!-- Short Registration Form -->
+          <form id="register-form" novalidate data-submit-action="handleRegisterSubmit" data-submit-args="[&quot;$event&quot;]" class="flex flex-col gap-gutter-md">
+            <!-- Full Name -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="reg-name" class="font-label text-label-lg text-light-on-surface-card d-text-card" data-design-text-token="label-lg">Full Name</label>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined fs-20 text-light-on-surface-muted d-text-muted absolute left-3h pointer-events-none" aria-hidden="true">person</span>
+                <input id="reg-name" name="fullName" type="text" required autocomplete="name" data-input-action="clearRegValidation" data-input-args="[&quot;name&quot;]" placeholder="Dawit Bekele" class="w-full min-h-48 pl-11 pr-gutter-md rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface placeholder-muted d-placeholder-muted focus-outline-none focus-ring-2 focus-ring-periwinkle font-body text-body-md">
+              </div>
+              <p id="validation-name" hidden class="font-label text-label-md text-error" data-design-text-token="label-md">Please enter your full name.</p>
+            </div>
+
+            <!-- Email Address -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="reg-email" class="font-label text-label-lg text-light-on-surface-card d-text-card" data-design-text-token="label-lg">Email Address</label>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined fs-20 text-light-on-surface-muted d-text-muted absolute left-3h pointer-events-none" aria-hidden="true">mail</span>
+                <input id="reg-email" name="email" type="email" required autocomplete="email" data-input-action="clearRegValidation" data-input-args="[&quot;email&quot;]" placeholder="dawit.bekele@gmail.com" class="w-full min-h-48 pl-11 pr-gutter-md rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface placeholder-muted d-placeholder-muted focus-outline-none focus-ring-2 focus-ring-periwinkle font-body text-body-md">
+              </div>
+              <p id="validation-email" hidden class="font-label text-label-md text-error" data-design-text-token="label-md">Please enter a valid email address.</p>
+            </div>
+
+            <!-- Password + Strength Indicator -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="reg-password" class="font-label text-label-lg text-light-on-surface-card d-text-card" data-design-text-token="label-lg">Password</label>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined fs-20 text-light-on-surface-muted d-text-muted absolute left-3h pointer-events-none" aria-hidden="true">lock</span>
+                <input id="reg-password" name="password" type="password" required autocomplete="new-password" data-input-action="onPasswordInput" placeholder="Create a password (8+ characters)" class="w-full min-h-48 pl-11 pr-12 rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface placeholder-muted d-placeholder-muted focus-outline-none focus-ring-2 focus-ring-periwinkle font-body text-body-md">
+                <button type="button" id="toggle-pass-btn" data-action="toggleVisibility" data-args="[&quot;reg-password&quot;, &quot;toggle-pass-icon&quot;, &quot;toggle-pass-btn&quot;]" aria-label="Show password" aria-pressed="false" class="inline-flex items-center justify-center w-10 h-10 rounded text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface absolute right-1h cursor-pointer">
+                  <span id="toggle-pass-icon" class="material-symbols-outlined fs-20" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+
+              <!-- Password Strength Indicator -->
+              <div class="flex flex-col gap-1 pt-1">
+                <div class="grid grid-cols-4 gap-1h" aria-hidden="true">
+                  <span id="str-bar-1" class="h-1h rounded-full bg-light-border d-bg-border transition-colors duration-state-change"></span>
+                  <span id="str-bar-2" class="h-1h rounded-full bg-light-border d-bg-border transition-colors duration-state-change"></span>
+                  <span id="str-bar-3" class="h-1h rounded-full bg-light-border d-bg-border transition-colors duration-state-change"></span>
+                  <span id="str-bar-4" class="h-1h rounded-full bg-light-border d-bg-border transition-colors duration-state-change"></span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-light-on-surface-muted d-text-muted" data-design-text-token="label-md">Password strength</span>
+                  <span id="str-label" class="font-label text-label-md text-light-on-surface-muted d-text-muted" data-design-text-token="label-md">Enter a password</span>
+                </div>
+              </div>
+              <p id="validation-password" hidden class="font-label text-label-md text-error" data-design-text-token="label-md">Password must be at least 8 characters long.</p>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="reg-confirm" class="font-label text-label-lg text-light-on-surface-card d-text-card" data-design-text-token="label-lg">Confirm Password</label>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined fs-20 text-light-on-surface-muted d-text-muted absolute left-3h pointer-events-none" aria-hidden="true">lock_reset</span>
+                <input id="reg-confirm" name="confirmPassword" type="password" required autocomplete="new-password" data-input-action="checkPasswordMatch" data-input-args="[false]" placeholder="Re-enter your password" class="w-full min-h-48 pl-11 pr-12 rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface placeholder-muted d-placeholder-muted focus-outline-none focus-ring-2 focus-ring-periwinkle font-body text-body-md">
+                <button type="button" id="toggle-confirm-btn" data-action="toggleVisibility" data-args="[&quot;reg-confirm&quot;, &quot;toggle-confirm-icon&quot;, &quot;toggle-confirm-btn&quot;]" aria-label="Show confirm password" aria-pressed="false" class="inline-flex items-center justify-center w-10 h-10 rounded text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface absolute right-1h cursor-pointer">
+                  <span id="toggle-confirm-icon" class="material-symbols-outlined fs-20" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+              <p id="validation-confirm" hidden class="font-label text-label-md text-error" data-design-text-token="label-md">Passwords do not match. Please re-enter carefully.</p>
+            </div>
+
+            <!-- Terms and Conditions Checkbox -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label class="inline-flex items-start gap-gutter-sm min-h-44 py-1 cursor-pointer">
+                <input id="reg-terms" type="checkbox" data-change-action="clearRegValidation" data-change-args="[&quot;terms&quot;]" class="mt-half w-4 h-4 rounded border-light-border d-border text-light-primary d-text-primary focus-ring-periwinkle shrink-0">
+                <span class="font-body text-body-md text-light-on-surface-card d-text-card" data-design-text-token="body-md">
+                  I agree to CampusHub&#39;s <a href="#terms" class="font-label text-label-lg text-light-primary d-text-primary hover-underline" data-design-text-token="label-lg">Terms of Service</a> and <a href="#privacy" class="font-label text-label-lg text-light-primary d-text-primary hover-underline" data-design-text-token="label-lg">Privacy Policy</a>.
+                </span>
+              </label>
+              <p id="validation-terms" hidden class="font-label text-label-md text-error" data-design-text-token="label-md">Please accept the terms and conditions to register.</p>
+            </div>
+
+            <!-- Register Button -->
+            <button id="reg-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-xs min-h-48 px-gutter-xl rounded bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary hover-opacity-90 fv-outline-none fv-ring-2 fv-ring-periwinkle transition-opacity duration-state-change ease-state-change cursor-pointer">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Register</span>
+            </button>
+          </form>
+
+          <!-- Below Form: Already have an account? -->
+          <div class="pt-gutter-sm border-t border-light-border d-border flex flex-col gap-gutter-sm">
+            <p class="font-body text-body-md text-light-on-surface-muted d-text-muted text-center" data-design-text-token="body-md">
+              Already have an account? <a href="campushub_student_login.html" class="font-label text-label-lg text-light-primary d-text-primary hover-underline" data-design-text-token="label-lg">Log in.</a>
+            </p>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- COMPACT AUTH FOOTER -->
+    <footer class="border-t border-light-border d-border bg-light-surface-card d-bg-card">
+      <div class="max-w-7xl mx-auto px-gutter-md md-px-gutter-lg lg-px-gutter-xl py-6 flex flex-col sm-flex-row items-center justify-between gap-gutter-sm">
+        <p class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">
+          © 2026 Campus Opportunity Hub (CampusHub). All rights reserved.
+        </p>
+        <div class="flex items-center gap-gutter-md">
+          <a href="campushub_about_us.html" class="font-label text-label-md text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface" data-design-text-token="label-md">About Us</a>
+          <a href="campushub_contact_us.html" class="font-label text-label-md text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface" data-design-text-token="label-md">Contact Us</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  
+
+  <script src="js/api.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/pages/student_registration.js"></script>
+</body></html>

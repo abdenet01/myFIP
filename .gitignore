@@ -1,0 +1,29 @@
+
+node_modules/
+
+.env
+.env.*
+!.env.example
+
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+.vscode/
+.idea/
+
+*.tmp
+*.bak
+*.swp
+
+dist/
+coverage/
+
+# Internal project handover documents
+PROJECT_HANDOVER.md
+FRONTEND_HANDOFF.md
+backend_integration_checklist.md
+
+# Internal documentation folder
+documentation/

@@ -1,0 +1,464 @@
+<!DOCTYPE html><html lang="en" class="dark" data-theme-pref="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — Campus Opportunity Hub</title>
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+
+
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/theme-init.js"></script>
+</head>
+<body class="bg-light-surface d-bg-surface text-light-on-surface d-text-surface font-body antialiased selection-peach selection-navy">
+  <div class="min-h-1024 flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- HEADER (Shared Shell) -->
+    <header class="sticky top-0 z-40 border-b border-light-border d-border bg-light-surface-card d-bg-card">
+      <div class="max-w-7xl mx-auto px-gutter-md md-px-gutter-lg lg-px-gutter-xl">
+        <div class="flex items-center justify-between gap-gutter-md min-h-72">
+          <!-- Brand Logo -->
+          <a href="campushub_homepage.html" class="flex items-center gap-gutter-sm shrink-0 fv-outline-none fv-ring-2 fv-ring-periwinkle rounded">
+            <span class="w-10 h-10 rounded-md bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 3L2 8.5L12 14L20 9.6V15.5H22V8.5L12 3Z" fill="currentColor"></path>
+                <path d="M6 12.2V16.5C6 18.4 8.7 20 12 20C15.3 20 18 18.4 18 16.5V12.2L12 15.5L6 12.2Z" fill="currentColor" fill-opacity="0.82"></path>
+                <circle cx="20.5" cy="18.5" r="2.2" fill="#FDD6CD"></circle>
+              </svg>
+            </span>
+            <span class="brand-lockup-title font-headline text-title-md text-light-on-surface d-text-surface leading-tight" data-design-text-token="title-md">Campus Opportunity Hub</span>
+          </a>
+
+          <!-- Desktop Navigation -->
+          <nav aria-label="Primary navigation" class="hidden lg-flex items-center gap-gutter-lg">
+            <a href="campushub_homepage.html" class="font-label text-label-lg text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface py-2 transition-colors duration-state-change ease-state-change whitespace-nowrap" data-design-text-token="label-lg">Home</a>
+            <a href="campushub_explore_opportunities.html" class="font-label text-label-lg text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface py-2 transition-colors duration-state-change ease-state-change whitespace-nowrap" data-design-text-token="label-lg">Explore Opportunities</a>
+            <a href="campushub_about_us.html" aria-current="page" class="font-label text-label-lg text-light-primary d-text-primary py-2 border-b-2 border-light-primary d-border-primary whitespace-nowrap" data-design-text-token="label-lg">About Us</a>
+            <a href="campushub_contact_us.html" class="font-label text-label-lg text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface py-2 transition-colors duration-state-change ease-state-change whitespace-nowrap" data-design-text-token="label-lg">Contact Us</a>
+          </nav>
+
+          <!-- Right Actions: Theme Switcher + Auth -->
+          <div class="flex items-center gap-gutter-sm">
+            <!-- Theme Switcher (Light / Dark) -->
+            <div role="group" aria-label="Theme switcher" class="hidden sm-inline-flex items-center">
+              <button type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode" class="theme-btn inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-border d-border text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface transition-colors duration-state-change ease-state-change cursor-pointer" aria-pressed="false">
+                <span class="material-symbols-outlined fs-18" aria-hidden="true">light_mode</span>
+              </button>
+            </div>
+
+            <!-- Login (Desktop/Tablet) -->
+            <a href="campushub_student_login.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button"  class="hidden md-inline-flex items-center justify-center min-h-44 px-gutter-md py-gutter-sm rounded border border-light-border d-border bg-light-surface-card d-bg-card text-light-on-surface d-text-surface hover-bg-elevated d-hover-bg-elevated fv-outline-none fv-ring-2 fv-ring-periwinkle transition-colors duration-state-change ease-state-change cursor-pointer whitespace-nowrap">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Login</span>
+            </a>
+
+            <!-- Register (Desktop/Tablet) -->
+            <a href="campushub_student_registration.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button"  class="hidden md-inline-flex items-center justify-center min-h-44 px-gutter-lg py-gutter-sm rounded bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary hover-opacity-90 fv-outline-none fv-ring-2 fv-ring-periwinkle transition-opacity duration-state-change ease-state-change cursor-pointer whitespace-nowrap">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Register</span>
+            </a>
+
+            <!-- Mobile Menu Toggle -->
+            <button type="button" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu" class="lg-hidden inline-flex items-center justify-center w-11 h-11 rounded border border-light-border d-border bg-light-surface-card d-bg-card text-light-on-surface d-text-surface hover-bg-elevated d-hover-bg-elevated cursor-pointer">
+              <span class="material-symbols-outlined fs-22" aria-hidden="true">menu</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile / Tablet Navigation Drawer -->
+        <div id="mobile-menu" hidden class="lg-hidden pb-gutter-lg pt-gutter-sm border-t border-light-border d-border flex flex-col gap-gutter-sm">
+          <nav aria-label="Mobile navigation" class="flex flex-col gap-gutter-xs">
+            <a href="campushub_homepage.html" class="min-h-44 flex items-center px-gutter-md rounded hover-bg-elevated d-hover-bg-elevated font-label text-label-lg text-light-on-surface d-text-surface" data-design-text-token="label-lg">Home</a>
+            <a href="campushub_explore_opportunities.html" class="min-h-44 flex items-center px-gutter-md rounded hover-bg-elevated d-hover-bg-elevated font-label text-label-lg text-light-on-surface d-text-surface" data-design-text-token="label-lg">Explore Opportunities</a>
+            <a href="campushub_about_us.html" aria-current="page" class="min-h-44 flex items-center px-gutter-md rounded bg-light-surface-elevated d-bg-elevated font-label text-label-lg text-light-primary d-text-primary" data-design-text-token="label-lg">About Us</a>
+            <a href="campushub_contact_us.html" class="min-h-44 flex items-center px-gutter-md rounded hover-bg-elevated d-hover-bg-elevated font-label text-label-lg text-light-on-surface d-text-surface" data-design-text-token="label-lg">Contact Us</a>
+          </nav>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-border d-border">
+            <div role="group" aria-label="Mobile theme switcher" class="inline-flex items-center">
+              <button type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode" class="theme-btn inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-border d-border text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface transition-colors duration-state-change ease-state-change cursor-pointer" aria-pressed="false">
+                <span class="material-symbols-outlined fs-16" aria-hidden="true">light_mode</span>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm w-full sm-w-auto">
+              <a href="campushub_student_login.html" type="button"  class="flex-1 sm-flex-initial min-h-44 px-gutter-md rounded border border-light-border d-border bg-light-surface-card d-bg-card font-label text-label-lg text-light-on-surface d-text-surface cursor-pointer" data-design-text-token="label-lg">Login</a>
+              <a href="campushub_student_registration.html" type="button"  class="flex-1 sm-flex-initial min-h-44 px-gutter-lg rounded bg-light-primary d-bg-primary font-label text-label-lg text-light-on-primary d-text-on-primary cursor-pointer" data-design-text-token="label-lg">Register</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="about-main" class="flex-1">
+
+      <!-- HERO SECTION -->
+      <section class="border-b border-light-border d-border bg-light-surface-card d-bg-card">
+        <div class="max-w-7xl mx-auto px-gutter-md md-px-gutter-lg lg-px-gutter-xl py-12 lg-py-16">
+          <div class="grid grid-cols-1 lg-grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg-col-span-7 flex flex-col gap-gutter-md">
+              <span class="self-start inline-flex items-center gap-1h px-3 py-1 rounded-full bg-light-sky-tint d-bg-sky text-light-on-sky-tint d-text-on-sky font-label text-label-md" data-design-text-token="label-md">
+                <span class="material-symbols-outlined fs-16" aria-hidden="true">school</span>
+                <span>About Campus Opportunity Hub</span>
+              </span>
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md-text-display-lg text-light-on-surface d-text-surface text-balance">
+                Connecting Students With Opportunities That Shape Their Future.
+              </h1>
+              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-muted d-text-muted max-w-2xl text-pretty">
+                Campus Opportunity Hub (CampusHub) brings verified internships, scholarships, jobs, training cohorts, academic competitions, and campus events into one clear, student-friendly platform.
+              </p>
+              <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+                <a href="campushub_explore_opportunities.html" class="inline-flex items-center justify-center gap-gutter-xs min-h-48 px-gutter-xl rounded bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary hover-opacity-90 transition-opacity duration-state-change ease-state-change whitespace-nowrap">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Explore Opportunities</span>
+                  <span class="material-symbols-outlined fs-18" aria-hidden="true">arrow_forward</span>
+                </a>
+                <a href="#how-it-works" class="inline-flex items-center justify-center min-h-48 px-gutter-lg rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface hover-bg-elevated d-hover-bg-elevated transition-colors duration-state-change ease-state-change whitespace-nowrap">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">See How It Works</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="lg-col-span-5">
+              <div class="rounded-lg border border-light-border d-border bg-light-surface d-bg-surface p-gutter-sm overflow-hidden">
+                <img src="images/campus_students.jpg" alt="Diverse university students collaborating on campus with laptops" class="w-full h-auto rounded-md object-cover">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1. WHO WE ARE + 2. OUR MISSION + 3. OUR VISION -->
+      <section class="max-w-7xl mx-auto px-gutter-md md-px-gutter-lg lg-px-gutter-xl py-12 lg-py-16 flex flex-col gap-gutter-xl">
+        <!-- Who We Are -->
+        <div class="p-gutter-lg lg-p-gutter-xl rounded-md border border-light-border d-border bg-light-surface-card d-bg-card grid grid-cols-1 lg-grid-cols-12 gap-gutter-lg items-center">
+          <div class="lg-col-span-4 flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-primary d-text-primary" data-design-text-token="label-md">Who We Are</span>
+            <h2 class="font-headline text-headline-lg text-light-on-surface-card d-text-card text-balance" data-design-text-token="headline-lg">A Centralized Discovery Hub Built for Students</h2>
+          </div>
+          <div class="lg-col-span-8 flex flex-col gap-gutter-sm max-w-prose">
+            <p class="font-body text-body-lg text-light-on-surface-card d-text-card text-pretty" data-design-text-token="body-lg">
+              CampusHub is a centralized opportunity discovery platform designed specifically for university students, recent graduates, and academic partner organizations.
+            </p>
+            <p class="font-body text-body-md text-light-on-surface-muted d-text-muted text-pretty" data-design-text-token="body-md">
+              Whether you are searching for your first summer internship, a merit scholarship, a research grant, or a weekend hackathon, CampusHub organizes verified listings with clear eligibility criteria and upcoming deadlines so every student starts on equal footing.
+            </p>
+          </div>
+        </div>
+
+        <!-- Our Mission & Our Vision -->
+        <div class="grid grid-cols-1 md-grid-cols-2 gap-gutter-lg items-stretch">
+          <article class="h-full p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-card d-bg-card flex flex-col gap-gutter-md">
+            <div class="w-12 h-12 rounded-md bg-light-sky-tint d-bg-sky text-light-on-sky-tint d-text-on-sky flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined fs-24" aria-hidden="true">explore</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-sm text-light-on-surface-card d-text-card" data-design-text-token="headline-sm">Our Mission</h2>
+              <p class="font-body text-body-lg text-light-on-surface-muted d-text-muted text-pretty" data-design-text-token="body-lg">
+                Make opportunities easier for students to discover and access—removing guesswork, buried deadlines, and fragmented search barriers across campuses.
+              </p>
+            </div>
+          </article>
+
+          <article class="h-full p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-card d-bg-card flex flex-col gap-gutter-md">
+            <div class="w-12 h-12 rounded-md bg-light-peach-tint d-bg-peach text-light-on-peach-tint d-text-on-peach flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined fs-24" aria-hidden="true">hub</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-sm text-light-on-surface-card d-text-card" data-design-text-token="headline-sm">Our Vision</h2>
+              <p class="font-body text-body-lg text-light-on-surface-muted d-text-muted text-pretty" data-design-text-token="body-lg">
+                Create a connected student opportunity ecosystem where universities, employers, foundations, and student talent meet with clarity and trust.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. THE PROBLEM WE SOLVE & 5. OUR SOLUTION -->
+      <section class="border-y border-light-border d-border bg-light-surface-card d-bg-card">
+        <div class="max-w-7xl mx-auto px-gutter-md md-px-gutter-lg lg-px-gutter-xl py-12 lg-py-16">
+          <div class="grid grid-cols-1 lg-grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg-col-span-5 order-2 lg-order-1">
+              <div class="rounded-lg border border-light-border d-border bg-light-surface d-bg-surface p-gutter-sm overflow-hidden">
+                <img src="images/opportunities_hub.png" alt="Illustration of scattered opportunities converging into a single CampusHub dashboard" class="w-full h-auto rounded-md object-cover">
+              </div>
+            </div>
+
+            <div class="lg-col-span-7 order-1 lg-order-2 flex flex-col gap-gutter-lg">
+              <!-- The Problem We Solve -->
+              <div class="p-gutter-lg rounded-md border border-light-border d-border bg-light-surface d-bg-surface flex flex-col gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined fs-22 text-light-primary d-text-primary" aria-hidden="true">scatter_plot</span>
+                  <h2 class="font-headline text-headline-sm text-light-on-surface d-text-surface" data-design-text-token="headline-sm">The Problem We Solve</h2>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-muted d-text-muted text-pretty" data-design-text-token="body-md">
+                  Critical student opportunities are scattered across dozens of disconnected platforms, departmental mailing lists, social channels, and physical bulletin boards. Valuable scholarships and internships go unnoticed simply because students cannot monitor every channel while balancing coursework.
+                </p>
+              </div>
+
+              <!-- Our Solution -->
+              <div class="p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-elevated d-bg-elevated flex flex-col gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined fs-22 text-light-primary d-text-primary" aria-hidden="true">dashboard_customize</span>
+                  <h2 class="font-headline text-headline-sm text-light-on-surface d-text-surface" data-design-text-token="headline-sm">Our Solution</h2>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-muted d-text-muted text-pretty" data-design-text-token="body-md">
+                  CampusHub centralizes opportunity discovery and application preparation into one structured platform. Students filter verified listings by category, location, and deadline, check eligibility up front, complete a tailored readiness questionnaire, and proceed directly to official organization portals.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. HOW IT WORKS -->
+      <section id="how-it-works" class="max-w-7xl mx-auto px-gutter-md md-px-gutter-lg lg-px-gutter-xl py-12 lg-py-16 flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs max-w-2xl">
+          <h2 class="font-headline text-headline-lg text-light-on-surface d-text-surface text-balance" data-design-text-token="headline-lg">How It Works</h2>
+          <p class="font-body text-body-lg text-light-on-surface-muted d-text-muted text-pretty" data-design-text-token="body-lg">
+            A clear four-step student journey from discovery to official submission.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm-grid-cols-2 lg-grid-cols-4 gap-gutter-lg items-stretch">
+          <article class="h-full p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-card d-bg-card flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span class="w-9 h-9 rounded-full bg-light-sky-tint d-bg-sky text-light-on-sky-tint d-text-on-sky font-label text-label-lg flex items-center justify-center tabular-nums" data-design-text-token="label-lg">1</span>
+              <span class="material-symbols-outlined fs-24 text-light-primary d-text-primary" aria-hidden="true">search</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-light-on-surface-card d-text-card" data-design-text-token="title-md">Discover Opportunities</h3>
+              <p class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">Browse and filter internships, scholarships, jobs, training programs, competitions, and events in one place.</p>
+            </div>
+          </article>
+
+          <article class="h-full p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-card d-bg-card flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span class="w-9 h-9 rounded-full bg-light-sky-tint d-bg-sky text-light-on-sky-tint d-text-on-sky font-label text-label-lg flex items-center justify-center tabular-nums" data-design-text-token="label-lg">2</span>
+              <span class="material-symbols-outlined fs-24 text-light-primary d-text-primary" aria-hidden="true">fact_check</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-light-on-surface-card d-text-card" data-design-text-token="title-md">Explore Eligibility</h3>
+              <p class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">Review clear academic requirements, required documents, and key dates before investing time.</p>
+            </div>
+          </article>
+
+          <article class="h-full p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-card d-bg-card flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span class="w-9 h-9 rounded-full bg-light-sky-tint d-bg-sky text-light-on-sky-tint d-text-on-sky font-label text-label-lg flex items-center justify-center tabular-nums" data-design-text-token="label-lg">3</span>
+              <span class="material-symbols-outlined fs-24 text-light-primary d-text-primary" aria-hidden="true">assignment</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-light-on-surface-card d-text-card" data-design-text-token="title-md">Complete Questionnaire</h3>
+              <p class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">Answer a brief opportunity-specific readiness check on CampusHub to confirm your preparation.</p>
+            </div>
+          </article>
+
+          <article class="h-full p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-card d-bg-card flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span class="w-9 h-9 rounded-full bg-light-sky-tint d-bg-sky text-light-on-sky-tint d-text-on-sky font-label text-label-lg flex items-center justify-center tabular-nums" data-design-text-token="label-lg">4</span>
+              <span class="material-symbols-outlined fs-24 text-light-primary d-text-primary" aria-hidden="true">open_in_new</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-light-on-surface-card d-text-card" data-design-text-token="title-md">Apply on Official Site</h3>
+              <p class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">Proceed directly to the organization&#39;s verified application portal to submit your materials.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 7. OUR VALUES -->
+      <section class="border-t border-light-border d-border bg-light-surface-card d-bg-card">
+        <div class="max-w-7xl mx-auto px-gutter-md md-px-gutter-lg lg-px-gutter-xl py-12 lg-py-16 flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs max-w-2xl">
+            <h2 class="font-headline text-headline-lg text-light-on-surface d-text-surface text-balance" data-design-text-token="headline-lg">Our Values</h2>
+            <p class="font-body text-body-lg text-light-on-surface-muted d-text-muted text-pretty" data-design-text-token="body-lg">
+              The principles guiding how we curate opportunities and design for students.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm-grid-cols-2 lg-grid-cols-4 gap-gutter-lg items-stretch">
+            <article class="h-full p-gutter-lg rounded-md border border-light-border d-border bg-light-surface d-bg-surface flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined fs-26 text-light-primary d-text-primary" aria-hidden="true">accessibility_new</span>
+              <h3 class="font-title text-title-md text-light-on-surface d-text-surface" data-design-text-token="title-md">Accessibility</h3>
+              <p class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">Open browsing for every student across desktop, tablet, and mobile with readable, inclusive design.</p>
+            </article>
+
+            <article class="h-full p-gutter-lg rounded-md border border-light-border d-border bg-light-surface d-bg-surface flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined fs-26 text-light-primary d-text-primary" aria-hidden="true">lightbulb</span>
+              <h3 class="font-title text-title-md text-light-on-surface d-text-surface" data-design-text-token="title-md">Innovation</h3>
+              <p class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">Thoughtful tools like readiness questionnaires and smart filtering that simplify complex application workflows.</p>
+            </article>
+
+            <article class="h-full p-gutter-lg rounded-md border border-light-border d-border bg-light-surface d-bg-surface flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined fs-26 text-light-primary d-text-primary" aria-hidden="true">verified_user</span>
+              <h3 class="font-title text-title-md text-light-on-surface d-text-surface" data-design-text-token="title-md">Transparency</h3>
+              <p class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">Clear eligibility rules, accurate deadlines, and direct links to official organization portals.</p>
+            </article>
+
+            <article class="h-full p-gutter-lg rounded-md border border-light-border d-border bg-light-surface d-bg-surface flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined fs-26 text-light-primary d-text-primary" aria-hidden="true">trending_up</span>
+              <h3 class="font-title text-title-md text-light-on-surface d-text-surface" data-design-text-token="title-md">Student Empowerment</h3>
+              <p class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">Equipping students with the clarity and confidence to pursue ambitious academic and career milestones.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. CONTACT SECTION -->
+      <section aria-labelledby="about-contact-heading" class="border-t border-light-border d-border bg-light-surface d-bg-surface">
+        <div class="max-w-7xl mx-auto px-gutter-md md-px-gutter-lg lg-px-gutter-xl py-12 lg-py-14">
+          <div class="grid grid-cols-1 md-grid-cols-12 gap-gutter-lg items-center">
+            <div class="md-col-span-7 flex flex-col gap-gutter-xs">
+              <h2 id="about-contact-heading" class="font-headline text-headline-md text-light-on-surface d-text-surface" data-design-text-token="headline-md">Contact Us</h2>
+              <p class="font-body text-body-md text-light-on-surface-muted d-text-muted max-w-prose" data-design-text-token="body-md">
+                Questions about listings, student support, or university partnerships? Reach our team directly or send a message through the Contact Us page.
+              </p>
+            </div>
+            <div class="md-col-span-5 flex flex-col gap-gutter-sm p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-card d-bg-card">
+              <p class="flex items-center gap-gutter-xs font-body text-body-md text-light-on-surface d-text-surface" data-design-text-token="body-md">
+                <span class="material-symbols-outlined fs-18 text-light-primary d-text-primary" aria-hidden="true">mail</span>
+                <a href="mailto:aabdenet@gmail.com" class="hover-underline">aabdenet@gmail.com</a>
+              </p>
+              <p class="flex items-center gap-gutter-xs font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">
+                <span class="material-symbols-outlined fs-18 text-light-primary d-text-primary" aria-hidden="true">location_on</span>
+                <span>Hawassa University Main Campus, Hawassa, Ethiopia</span>
+              </p>
+              <a href="campushub_contact_us.html" class="self-start inline-flex items-center gap-1 font-label text-label-lg text-light-primary d-text-primary hover-underline" data-design-text-token="label-lg">
+                <span>Open Contact Page</span>
+                <span class="material-symbols-outlined fs-18" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. CALL TO ACTION -->
+      <section class="max-w-7xl mx-auto px-gutter-md md-px-gutter-lg lg-px-gutter-xl py-12 lg-py-16">
+        <div class="p-gutter-xl rounded-lg border border-light-border d-border bg-light-surface-elevated d-bg-elevated flex flex-col md-flex-row items-start md-items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs max-w-2xl">
+            <h2 class="font-headline text-headline-lg text-light-on-surface d-text-surface text-balance" data-design-text-token="headline-lg">Start Discovering Your Opportunities.</h2>
+            <p class="font-body text-body-lg text-light-on-surface-muted d-text-muted text-pretty" data-design-text-token="body-lg">
+              Explore hundreds of verified internships, scholarships, jobs, and academic programs—or create a free student account to save favorites.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+            <a href="campushub_explore_opportunities.html" class="inline-flex items-center justify-center gap-gutter-xs min-h-48 px-gutter-xl rounded bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary hover-opacity-90 transition-opacity duration-state-change ease-state-change whitespace-nowrap">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Explore Opportunities</span>
+              <span class="material-symbols-outlined fs-18" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="campushub_student_registration.html" type="button"  class="inline-flex items-center justify-center min-h-48 px-gutter-lg rounded border border-light-border d-border bg-light-surface-card d-bg-card text-light-on-surface d-text-surface hover-bg-surface d-hover-bg-surface transition-colors duration-state-change ease-state-change cursor-pointer whitespace-nowrap">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Create Account</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER (Shared Shell) -->
+    <footer id="contact" class="border-t border-light-border d-border bg-light-surface-card d-bg-card">
+      <div class="max-w-7xl mx-auto px-gutter-md md-px-gutter-lg lg-px-gutter-xl py-12">
+        <div class="grid grid-cols-1 sm-grid-cols-2 lg-grid-cols-12 gap-gutter-xl">
+          <!-- Brand & Description -->
+          <div class="lg-col-span-4 flex flex-col gap-gutter-md">
+            <a href="campushub_homepage.html" class="flex items-center gap-gutter-sm">
+              <span class="w-9 h-9 rounded-md bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 3L2 8.5L12 14L20 9.6V15.5H22V8.5L12 3Z" fill="currentColor"></path>
+                  <path d="M6 12.2V16.5C6 18.4 8.7 20 12 20C15.3 20 18 18.4 18 16.5V12.2L12 15.5L6 12.2Z" fill="currentColor" fill-opacity="0.82"></path>
+                  <circle cx="20.5" cy="18.5" r="2.2" fill="#FDD6CD"></circle>
+                </svg>
+              </span>
+              <span class="font-headline text-title-md text-light-on-surface d-text-surface" data-design-text-token="title-md">Campus Opportunity Hub</span>
+            </a>
+            <p class="font-body text-body-md text-light-on-surface-muted d-text-muted max-w-sm" data-design-text-token="body-md">
+              Connecting university students with verified internships, scholarships, jobs, training cohorts, and academic competitions.
+            </p>
+
+          </div>
+
+          <!-- Quick Links -->
+          <div class="lg-col-span-2 flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-light-on-surface d-text-surface" data-design-text-token="title-md">Quick Links</h3>
+            <ul class="flex flex-col gap-gutter-xs">
+              <li><a href="campushub_homepage.html" class="font-body text-body-md text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface" data-design-text-token="body-md">Home</a></li>
+              <li><a href="campushub_explore_opportunities.html" class="font-body text-body-md text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface" data-design-text-token="body-md">Explore Opportunities</a></li>
+              <li><a href="campushub_about_us.html" class="font-body text-body-md text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface" data-design-text-token="body-md">About Us</a></li>
+              <li><a href="campushub_contact_us.html" class="font-body text-body-md text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface" data-design-text-token="body-md">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <!-- Categories -->
+          <div class="lg-col-span-3 flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-light-on-surface d-text-surface" data-design-text-token="title-md">Categories</h3>
+            <ul class="grid grid-cols-2 gap-x-gutter-md gap-y-gutter-xs">
+              <li><a href="campushub_explore_opportunities.html" class="font-body text-body-md text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface" data-design-text-token="body-md">Internships</a></li>
+              <li><a href="campushub_explore_opportunities.html" class="font-body text-body-md text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface" data-design-text-token="body-md">Scholarships</a></li>
+              <li><a href="campushub_explore_opportunities.html" class="font-body text-body-md text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface" data-design-text-token="body-md">Jobs</a></li>
+              <li><a href="campushub_explore_opportunities.html" class="font-body text-body-md text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface" data-design-text-token="body-md">Training</a></li>
+              <li><a href="campushub_explore_opportunities.html" class="font-body text-body-md text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface" data-design-text-token="body-md">Competitions</a></li>
+              <li><a href="campushub_explore_opportunities.html" class="font-body text-body-md text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface" data-design-text-token="body-md">Events</a></li>
+            </ul>
+          </div>
+
+          <!-- Contact Information -->
+          <div class="lg-col-span-3 flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-light-on-surface d-text-surface" data-design-text-token="title-md">Contact</h3>
+            <ul class="flex flex-col gap-gutter-xs">
+              <li class="flex items-center gap-gutter-xs font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">
+                <span class="material-symbols-outlined fs-18" aria-hidden="true">mail</span>
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=aabdenet@gmail.com"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="hover-text-surface d-hover-text-surface transition-colors duration-state-change"
+   aria-label="Send an email to Campus Opportunity Hub">
+    aabdenet@gmail.com
+</a>
+              </li>
+              <li class="flex items-center gap-gutter-xs font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">
+                <span class="material-symbols-outlined fs-18" aria-hidden="true">location_on</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-gutter-xl pt-gutter-lg border-t border-light-border d-border flex flex-col sm-flex-row items-center justify-between gap-gutter-sm">
+          <p align="center" class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">
+            © 2026 Campus Opportunity Hub. All rights reserved.
+          </p>
+
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- AUTH NOTICE MODAL -->
+  <div id="modal-overlay" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-overlay-dark">
+    <div role="dialog" aria-modal="true" aria-labelledby="modal-title" class="w-full max-w-lg rounded-lg border border-light-border d-border bg-light-surface-card d-bg-card p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span id="modal-badge" class="self-start inline-flex items-center px-2h py-1 rounded-full bg-light-sky-tint d-bg-sky text-light-on-sky-tint d-text-on-sky font-label text-label-md" data-design-text-token="label-md">Student Account</span>
+          <h3 id="modal-title" class="font-headline text-headline-sm text-light-on-surface-card d-text-card" data-design-text-token="headline-sm">Title</h3>
+          <p id="modal-subtitle" class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">Subtitle</p>
+        </div>
+        <button type="button" data-action="closeModal" aria-label="Close dialog" class="inline-flex items-center justify-center w-10 h-10 rounded border border-light-border d-border text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface cursor-pointer">
+          <span class="material-symbols-outlined fs-20" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p id="modal-body" class="font-body text-body-md text-light-on-surface-card d-text-card" data-design-text-token="body-md"></p>
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-border d-border">
+        <button type="button" data-action="closeModal" class="min-h-44 px-gutter-md rounded border border-light-border d-border bg-light-surface d-bg-surface font-label text-label-lg text-light-on-surface d-text-surface cursor-pointer" data-design-text-token="label-lg">Close</button>
+        <button type="button" data-action="closeModal" class="min-h-44 px-gutter-lg rounded bg-light-primary d-bg-primary font-label text-label-lg text-light-on-primary d-text-on-primary cursor-pointer" data-design-text-token="label-lg">Continue</button>
+      </div>
+    </div>
+  </div>
+
+
+
+  <script src="js/api.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/pages/about_us.js"></script>
+</body></html>
