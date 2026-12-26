@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en" class="dark" data-theme-pref="dark"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Saved Opportunities — Campus Opportunity Hub</title>
+  <title>My Applications — Campus Opportunity Hub</title>
   
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -10,9 +10,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   
   
-  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-  <link rel="stylesheet" href="css/styles.css">
-  <script src="js/theme-init.js"></script>
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../js/theme-init.js"></script>
 </head>
 <body class="bg-light-surface d-bg-surface text-light-on-surface d-text-surface font-body antialiased selection-peach selection-navy">
   <div class="min-h-1024 flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -43,20 +43,20 @@
           </a>
           <a href="campushub_explore_opportunities.html" class="min-h-44 px-gutter-md rounded text-light-on-surface-muted d-text-muted hover-bg-elevated d-hover-bg-elevated hover-text-surface d-hover-text-surface flex items-center gap-gutter-sm transition-colors duration-state-change">
             <span class="material-symbols-outlined fs-20" aria-hidden="true">explore</span>
-            <span class="font-label text-label-lg" data-design-text-token="label-lg">Explore Opportunities</span>
+            <span class="font-label text-label-lg truncate" data-design-text-token="label-lg">Explore Opportunities</span>
           </a>
-          <a href="#saved-main" aria-current="page" class="min-h-44 px-gutter-md rounded bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary flex items-center justify-between gap-gutter-sm">
+          <a href="campushub_saved_opportunities.html" class="min-h-44 px-gutter-md rounded text-light-on-surface-muted d-text-muted hover-bg-elevated d-hover-bg-elevated hover-text-surface d-hover-text-surface flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
             <span class="flex items-center gap-gutter-sm">
               <span class="material-symbols-outlined fs-20" aria-hidden="true">bookmark</span>
               <span class="font-label text-label-lg" data-design-text-token="label-lg">Saved Opportunities</span>
             </span>
-            <span id="sidebar-saved-count" class="px-2 py-half rounded-full bg-card-translucent d-bg-card-25 font-label text-label-sm tabular-nums" data-design-text-token="label-sm">8</span>
+            <span class="px-2 py-half rounded-full bg-light-surface-elevated d-bg-elevated font-label text-label-sm text-light-on-surface d-text-surface tabular-nums" data-design-text-token="label-sm">8</span>
           </a>
-          <a href="campushub_student_dashboard.html#applications-section" class="min-h-44 px-gutter-md rounded text-light-on-surface-muted d-text-muted hover-bg-elevated d-hover-bg-elevated hover-text-surface d-hover-text-surface flex items-center gap-gutter-sm transition-colors duration-state-change">
+          <a href="#applications-main" aria-current="page" class="min-h-44 px-gutter-md rounded bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary flex items-center gap-gutter-sm">
             <span class="material-symbols-outlined fs-20" aria-hidden="true">assignment</span>
             <span class="font-label text-label-lg" data-design-text-token="label-lg">My Applications</span>
           </a>
-          <a href="#submit-opportunity" data-action="openQuickModal" data-args="[&quot;Submit Opportunity&quot;, &quot;Share a verified campus club event, fellowship, or internship with fellow students for review.&quot;]" data-prevent="true" class="min-h-44 px-gutter-md rounded text-light-on-surface-muted d-text-muted hover-bg-elevated d-hover-bg-elevated hover-text-surface d-hover-text-surface flex items-center gap-gutter-sm transition-colors duration-state-change">
+          <a href="campushub_submit_opportunity.html" class="min-h-44 px-gutter-md rounded text-light-on-surface-muted d-text-muted hover-bg-elevated d-hover-bg-elevated hover-text-surface d-hover-text-surface flex items-center gap-gutter-sm transition-colors duration-state-change">
             <span class="material-symbols-outlined fs-20" aria-hidden="true">add_circle</span>
             <span class="font-label text-label-lg" data-design-text-token="label-lg">Submit Opportunity</span>
           </a>
@@ -93,9 +93,9 @@
               <span class="material-symbols-outlined fs-22" aria-hidden="true">menu</span>
             </button>
 
-            <!-- Header Welcome / Context -->
+            <!-- Header Context -->
             <div class="flex flex-col min-w-0">
-              <span class="font-title text-title-md text-light-on-surface d-text-surface truncate" data-design-text-token="title-md">Saved Opportunities</span>
+              <span class="font-title text-title-md text-light-on-surface d-text-surface truncate" data-design-text-token="title-md">My Applications</span>
               <span class="font-label text-label-md text-light-on-surface-muted d-text-muted hidden sm-inline" data-design-text-token="label-md" data-user-name>Welcome back</span>
             </div>
           </div>
@@ -125,42 +125,116 @@
       </header>
 
       <!-- MAIN CONTENT -->
-      <main id="saved-main" class="flex-1 px-gutter-md md-px-gutter-lg lg-px-gutter-xl py-8 lg-py-10 flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto">
+      <main id="applications-main" class="flex-1 px-gutter-md md-px-gutter-lg lg-px-gutter-xl py-8 lg-py-10 flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto">
 
-        <!-- PAGE HEADER & SUMMARY -->
-        <section class="p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-card d-bg-card flex flex-col md-flex-row md-items-center justify-between gap-gutter-md">
+        <!-- PAGE HEADER -->
+        <section class="flex flex-col md-flex-row md-items-center justify-between gap-gutter-md">
           <div class="flex flex-col gap-gutter-xs">
-            <div class="flex flex-wrap items-center gap-gutter-sm">
-              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface-card d-text-card">Saved Opportunities</h1>
-              <span id="total-saved-badge" class="inline-flex items-center gap-1h px-3 py-1 rounded-full bg-light-sky-tint d-bg-sky text-light-on-sky-tint d-text-on-sky font-label text-label-md tabular-nums" data-design-text-token="label-md">
-                <span class="material-symbols-outlined fs-16" aria-hidden="true">bookmark</span>
-                <span id="total-saved-text">8 Saved</span>
-              </span>
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface d-text-surface">My Applications</h1>
+            
+          </div>
+
+          <a href="campushub_explore_opportunities.html" class="self-start md-self-auto inline-flex items-center justify-center gap-gutter-xs min-h-44 px-gutter-lg rounded bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary hover-opacity-90 transition-opacity duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined fs-18" aria-hidden="true">explore</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Find Opportunities</span>
+          </a>
+        </section>
+
+        <!-- SUMMARY CARDS -->
+        <section aria-label="Application summary statistics" class="grid grid-cols-1 sm-grid-cols-2 lg-grid-cols-4 gap-gutter-lg">
+          <article class="p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-card d-bg-card flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface-muted d-text-muted" data-design-text-token="label-md">Total Applications Started</span>
+              <span id="stat-total" class="font-display text-headline-lg text-light-on-surface-card d-text-card tabular-nums" data-design-text-token="headline-lg">7</span>
             </div>
-            <p class="font-body text-body-lg text-light-on-surface-muted d-text-muted" data-design-text-token="body-lg">Keep track of opportunities you want to explore.</p>
+            <span class="w-12 h-12 rounded-md bg-light-sky-tint d-bg-sky text-light-on-sky-tint d-text-on-sky flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined fs-24" aria-hidden="true">assignment</span>
+            </span>
+          </article>
+
+          <article class="p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-card d-bg-card flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface-muted d-text-muted" data-design-text-token="label-md">Applied</span>
+              <span id="stat-applied" class="font-display text-headline-lg text-light-on-surface-card d-text-card tabular-nums" data-design-text-token="headline-lg">3</span>
+            </div>
+            <span class="w-12 h-12 rounded-md bg-light-surface-elevated d-bg-elevated text-success border border-light-border d-border flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined fs-24" aria-hidden="true">task_alt</span>
+            </span>
+          </article>
+
+          <article class="p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-card d-bg-card flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface-muted d-text-muted" data-design-text-token="label-md">Not Yet Applied</span>
+              <span id="stat-not-yet" class="font-display text-headline-lg text-light-on-surface-card d-text-card tabular-nums" data-design-text-token="headline-lg">3</span>
+            </div>
+            <span class="w-12 h-12 rounded-md bg-light-peach-tint d-bg-peach text-light-on-peach-tint d-text-on-peach flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined fs-24" aria-hidden="true">pending_actions</span>
+            </span>
+          </article>
+
+          <article class="p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-card d-bg-card flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface-muted d-text-muted" data-design-text-token="label-md">Decided Not to Apply</span>
+              <span id="stat-declined" class="font-display text-headline-lg text-light-on-surface-card d-text-card tabular-nums" data-design-text-token="headline-lg">1</span>
+            </div>
+            <span class="w-12 h-12 rounded-md bg-light-surface-elevated d-bg-elevated text-light-on-surface-muted d-text-muted border border-light-border d-border flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined fs-24" aria-hidden="true">do_not_disturb_on</span>
+            </span>
+          </article>
+        </section>
+
+        <!-- EXTERNAL APPLICATION RETURN CONFIRMATION PROMPT -->
+        <section id="confirmation-banner" aria-label="Confirm external application" class="p-gutter-lg rounded-md border border-light-primary d-border-primary bg-light-surface-card d-bg-card flex flex-col lg-flex-row lg-items-center justify-between gap-gutter-md">
+          <div class="flex items-start gap-gutter-md">
+            <span class="w-11 h-11 rounded-md bg-light-sky-tint d-bg-sky text-light-on-sky-tint d-text-on-sky flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined fs-22" aria-hidden="true">open_in_new</span>
+            </span>
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-primary d-text-primary" data-design-text-token="label-md">Returned from External Application Website</span>
+              <h2 class="font-headline text-headline-sm text-light-on-surface-card d-text-card" data-design-text-token="headline-sm">Did you complete your application?</h2>
+              <p id="confirm-opp-desc" class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">You were redirected to <strong class="font-medium text-light-on-surface-card d-text-card">Sidama Tech Hub</strong> for <strong class="font-medium text-light-on-surface-card d-text-card">Product Design Intern — Summer 2027</strong>.</p>
+            </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
-            <a href="campushub_explore_opportunities.html" class="inline-flex items-center justify-center gap-gutter-xs min-h-44 px-gutter-lg rounded bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary hover-opacity-90 transition-opacity duration-state-change whitespace-nowrap">
-              <span class="material-symbols-outlined fs-18" aria-hidden="true">explore</span>
-              <span class="font-label text-label-lg" data-design-text-token="label-lg">Explore More</span>
-            </a>
+            <button type="button" data-action="resolveConfirmation" data-args="[&quot;Applied \u2014 Student Confirmed&quot;]" class="min-h-44 px-gutter-md rounded bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary hover-opacity-90 font-label text-label-lg inline-flex items-center gap-1h cursor-pointer whitespace-nowrap" data-design-text-token="label-lg">
+              <span class="material-symbols-outlined fs-18" aria-hidden="true">check_circle</span>
+              <span>Yes, I Applied</span>
+            </button>
+            <button type="button" data-action="resolveConfirmation" data-args="[&quot;Not Yet Applied&quot;]" class="min-h-44 px-gutter-md rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface hover-bg-elevated d-hover-bg-elevated font-label text-label-lg cursor-pointer whitespace-nowrap" data-design-text-token="label-lg">Not Yet</button>
+            <button type="button" data-action="resolveConfirmation" data-args="[&quot;Decided Not to Apply&quot;]" class="min-h-44 px-gutter-md rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface-muted d-text-muted hover-text-surface d-hover-text-surface hover-bg-elevated d-hover-bg-elevated font-label text-label-lg cursor-pointer whitespace-nowrap" data-design-text-token="label-lg">I Decided Not to Apply</button>
           </div>
         </section>
 
-        <!-- SEARCH, FILTERS & SORTING TOOLBAR -->
-        <section aria-label="Filter and sort saved opportunities" class="p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-card d-bg-card flex flex-col gap-gutter-md">
+        <!-- STUDENT-REPORTED ACTIVITY TRANSPARENCY NOTICE -->
+        <aside aria-label="Self-reported activity notice" class="p-gutter-md rounded-md border border-light-border d-border bg-light-surface-elevated d-bg-elevated flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined fs-20 text-light-primary d-text-primary mt-half shrink-0" aria-hidden="true">info</span>
+          <p class="font-body text-body-md text-light-on-surface d-text-surface" data-design-text-token="body-md">CampusHub records student-reported application activity and readiness questionnaires to help you stay organized. CampusHub does not independently verify external applications submitted on organization websites.</p>
+        </aside>
+
+        <!-- SEARCH & FILTERS -->
+        <section aria-label="Filter and search applications" class="p-gutter-lg rounded-md border border-light-border d-border bg-light-surface-card d-bg-card flex flex-col gap-gutter-md">
           <div class="grid grid-cols-1 md-grid-cols-12 gap-gutter-md items-end">
-            <!-- Search Input -->
             <div class="md-col-span-5 flex flex-col gap-1h">
-              <label for="saved-search" class="font-label text-label-md text-light-on-surface-card d-text-card" data-design-text-token="label-md">Search Saved</label>
+              <label for="app-search" class="font-label text-label-md text-light-on-surface-card d-text-card" data-design-text-token="label-md">Search Applications</label>
               <div class="relative">
                 <span class="material-symbols-outlined fs-20 text-light-on-surface-muted d-text-muted absolute left-3 top-half translate-y-neg-half pointer-events-none" aria-hidden="true">search</span>
-                <input id="saved-search" type="search" placeholder="Title, organization, or location..." class="w-full min-h-44 pl-10 pr-3 rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface placeholder-muted d-placeholder-muted font-body text-body-md focus-border-primary d-focus-border-primary focus-ring-2 focus-ring-periwinkle-soft">
+                <input id="app-search" type="search" placeholder="Search by opportunity title or organization..." class="w-full min-h-44 pl-10 pr-3 rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface placeholder-muted d-placeholder-muted font-body text-body-md focus-border-primary d-focus-border-primary focus-ring-2 focus-ring-periwinkle-soft">
               </div>
             </div>
 
-            <!-- Category Filter -->
+            <div class="md-col-span-4 flex flex-col gap-1h">
+              <label for="filter-status" class="font-label text-label-md text-light-on-surface-card d-text-card" data-design-text-token="label-md">Application Status</label>
+              <select id="filter-status" class="w-full min-h-44 px-3 rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface font-body text-body-md focus-border-primary d-focus-border-primary focus-ring-2 focus-ring-periwinkle-soft">
+                <option value="all">All Statuses</option>
+                <option value="Started">Started</option>
+                <option value="Redirected to Official Website">Redirected to Official Website</option>
+                <option value="Applied — Student Confirmed">Applied — Student Confirmed</option>
+                <option value="Not Yet Applied">Not Yet Applied</option>
+                <option value="Decided Not to Apply">Decided Not to Apply</option>
+              </select>
+            </div>
+
             <div class="md-col-span-3 flex flex-col gap-1h">
               <label for="filter-category" class="font-label text-label-md text-light-on-surface-card d-text-card" data-design-text-token="label-md">Category</label>
               <select id="filter-category" class="w-full min-h-44 px-3 rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface font-body text-body-md focus-border-primary d-focus-border-primary focus-ring-2 focus-ring-periwinkle-soft">
@@ -173,89 +247,46 @@
                 <option value="Events">Events</option>
               </select>
             </div>
-
-            <!-- Organization Filter -->
-            <div class="md-col-span-4 flex flex-col gap-1h">
-              <label for="filter-org" class="font-label text-label-md text-light-on-surface-card d-text-card" data-design-text-token="label-md">Organization</label>
-              <select id="filter-org" class="w-full min-h-44 px-3 rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface font-body text-body-md focus-border-primary d-focus-border-primary focus-ring-2 focus-ring-periwinkle-soft">
-                <option value="all">All Organizations</option>
-                <option value="Sidama Tech Hub">Sidama Tech Hub</option>
-                <option value="Ethiopian STEM Foundation">Ethiopian STEM Foundation</option>
-                <option value="Campus Career Center">Campus Career Center</option>
-                <option value="BrightPath Labs">BrightPath Labs</option>
-                <option value="Global FinTech Forum">Global FinTech Forum</option>
-                <option value="Civic Tech Guild">Civic Tech Guild</option>
-              </select>
-            </div>
           </div>
 
-          <div class="flex flex-col lg-flex-row lg-items-center justify-between gap-gutter-md pt-gutter-sm border-t border-light-border d-border">
-            <!-- Deadline & Recently Saved Filters -->
-            <div class="flex flex-wrap items-center gap-gutter-sm">
-              <div class="flex items-center gap-gutter-xs">
-                <label for="filter-deadline" class="font-label text-label-md text-light-on-surface-muted d-text-muted whitespace-nowrap" data-design-text-token="label-md">Deadline:</label>
-                <select id="filter-deadline" class="min-h-40 px-3 rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface font-label text-label-md focus-border-primary d-focus-border-primary focus-ring-2 focus-ring-periwinkle-soft">
-                  <option value="all">All Deadlines</option>
-                  <option value="soon">Closing Soon (≤ 21 days)</option>
-                  <option value="jan">January 2027</option>
-                  <option value="feb">February 2027+</option>
-                </select>
-              </div>
-
-              <button type="button" id="btn-recently-saved" aria-pressed="false" data-action="toggleRecentlySaved" class="min-h-40 px-gutter-md rounded-full border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface hover-bg-elevated d-hover-bg-elevated inline-flex items-center gap-1h cursor-pointer transition-colors duration-state-change">
-                <span class="material-symbols-outlined fs-16" aria-hidden="true">schedule</span>
-                <span class="font-label text-label-md" data-design-text-token="label-md">Recently Saved (7d)</span>
-              </button>
-
-              
-            </div>
-
-            <!-- Results Count & Sorting -->
-            <div class="flex flex-wrap items-center justify-between lg-justify-end gap-gutter-md">
-              <span id="results-summary" hidden class="font-label text-label-md text-light-on-surface-muted d-text-muted tabular-nums" data-design-text-token="label-md">Showing 1–6 of 8 saved</span>
-
-              <div class="flex items-center gap-gutter-xs">
-                <label for="sort-saved" class="font-label text-label-md text-light-on-surface-muted d-text-muted whitespace-nowrap" data-design-text-token="label-md">Sort by:</label>
-                <select id="sort-saved" class="min-h-40 px-3 rounded border border-light-border d-border bg-light-surface d-bg-surface text-light-on-surface d-text-surface font-label text-label-md focus-border-primary d-focus-border-primary focus-ring-2 focus-ring-periwinkle-soft">
-                  <option value="recent">Recently Saved</option>
-                  <option value="deadline">Deadline: Soonest</option>
-                  <option value="title">Title: A–Z</option>
-                  <option value="org">Organization: A–Z</option>
-                </select>
-              </div>
-            </div>
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-border d-border">
+            <span id="app-results-count" class="font-label text-label-md text-light-on-surface-muted d-text-muted tabular-nums" data-design-text-token="label-md">Showing 7 of 7 applications</span>
+            
           </div>
         </section>
 
-        <!-- UNDO / STATUS BANNER (hidden until an item is removed) -->
-        <div id="remove-toast" hidden role="status" aria-live="polite" class="p-gutter-md rounded-md border border-light-border d-border bg-light-surface-elevated d-bg-elevated flex flex-wrap items-center justify-between gap-gutter-sm">
-          <div class="flex items-center gap-gutter-sm">
-            <span class="material-symbols-outlined fs-20 text-light-primary d-text-primary" aria-hidden="true">info</span>
-            <span id="remove-toast-text" class="font-body text-body-md text-light-on-surface d-text-surface" data-design-text-token="body-md">Removed from your saved list.</span>
+        <!-- APPLICATION TABLE (DESKTOP) & CARDS (MOBILE) -->
+        <section aria-label="Application activity list">
+          <!-- Desktop Table -->
+          <div id="table-wrapper" class="hidden md-block rounded-md border border-light-border d-border bg-light-surface-card d-bg-card overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-border d-border bg-light-surface-elevated d-bg-elevated">
+                  <th scope="col" class="py-3h px-gutter-md font-label text-label-md text-light-on-surface d-text-surface" data-design-text-token="label-md">Opportunity Title</th>
+                  <th scope="col" class="py-3h px-gutter-md font-label text-label-md text-light-on-surface d-text-surface" data-design-text-token="label-md">Organization</th>
+                  <th scope="col" class="py-3h px-gutter-md font-label text-label-md text-light-on-surface d-text-surface" data-design-text-token="label-md">Category</th>
+                  <th scope="col" class="py-3h px-gutter-md font-label text-label-md text-light-on-surface d-text-surface" data-design-text-token="label-md">Application Date</th>
+                  <th scope="col" class="py-3h px-gutter-md font-label text-label-md text-light-on-surface d-text-surface" data-design-text-token="label-md">Application Status</th>
+                  <th scope="col" class="py-3h px-gutter-md font-label text-label-md text-light-on-surface d-text-surface text-right" data-design-text-token="label-md">Action</th>
+                </tr>
+              </thead>
+              <tbody id="applications-tbody" class="divide-y divide-light-border d-divide-border"></tbody>
+            </table>
           </div>
-          <button type="button" data-action="undoLastRemove" class="min-h-36 px-gutter-md rounded border border-light-border d-border bg-light-surface-card d-bg-card text-light-primary d-text-primary font-label text-label-md hover-bg-surface d-hover-bg-surface cursor-pointer" data-design-text-token="label-md">Undo</button>
-        </div>
 
-        <!-- SAVED OPPORTUNITY CARDS GRID -->
-        <section aria-label="Saved opportunity cards">
-          <div id="saved-grid" class="grid grid-cols-1 md-grid-cols-2 xl-grid-cols-3 gap-gutter-lg"></div>
+          <!-- Mobile Stacked Cards -->
+          <div id="applications-cards" class="md-hidden flex flex-col gap-gutter-md"></div>
 
-          <!-- EMPTY STATE -->
-          <div id="empty-state" hidden class="p-gutter-xl rounded-md border border-light-border d-border bg-light-surface-card d-bg-card flex flex-col items-center text-center gap-gutter-md max-w-xl mx-auto my-gutter-lg">
-            <span class="w-16 h-16 rounded-full bg-light-sky-tint d-bg-sky text-light-on-sky-tint d-text-on-sky flex items-center justify-center">
-              <span class="material-symbols-outlined fs-32" aria-hidden="true">bookmark_border</span>
+          <!-- Empty State -->
+          <div id="app-empty-state" hidden class="p-gutter-xl rounded-md border border-light-border d-border bg-light-surface-card d-bg-card flex flex-col items-center text-center gap-gutter-md max-w-xl mx-auto my-gutter-md">
+            <span class="w-14 h-14 rounded-full bg-light-sky-tint d-bg-sky text-light-on-sky-tint d-text-on-sky flex items-center justify-center">
+              <span class="material-symbols-outlined fs-28" aria-hidden="true">assignment</span>
             </span>
             <div class="flex flex-col gap-gutter-xs">
-              <h2 id="empty-title" class="font-headline text-headline-md text-light-on-surface-card d-text-card" data-design-text-token="headline-md">No saved opportunities yet</h2>
-              <p id="empty-desc" class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">Bookmark internships, scholarships, and campus events while browsing so you can compare deadlines and apply when ready.</p>
+              <h2 class="font-headline text-headline-md text-light-on-surface-card d-text-card" data-design-text-token="headline-md">No matching applications</h2>
+              <p class="font-body text-body-md text-light-on-surface-muted d-text-muted" data-design-text-token="body-md">Try clearing your search or status filter, or explore new opportunities to start tracking.</p>
             </div>
-            <div class="flex flex-wrap items-center justify-center gap-gutter-sm pt-gutter-xs">
-              <a href="campushub_explore_opportunities.html" class="inline-flex items-center justify-center gap-gutter-xs min-h-44 px-gutter-lg rounded bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary hover-opacity-90 transition-opacity duration-state-change">
-                <span class="material-symbols-outlined fs-18" aria-hidden="true">explore</span>
-                <span class="font-label text-label-lg" data-design-text-token="label-lg">Explore Opportunities</span>
-              </a>
-              
-            </div>
+            
           </div>
         </section>
 
@@ -284,15 +315,18 @@
             <span class="material-symbols-outlined fs-20" aria-hidden="true">explore</span>
             <span class="font-label text-label-lg" data-design-text-token="label-lg">Explore Opportunities</span>
           </a>
-          <a href="#saved-main" data-action="closeMobileSidebar" class="min-h-44 px-gutter-md rounded bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary flex items-center gap-gutter-sm">
+          <a href="campushub_saved_opportunities.html" class="min-h-44 px-gutter-md rounded text-light-on-surface d-text-surface hover-bg-elevated d-hover-bg-elevated flex items-center gap-gutter-sm">
             <span class="material-symbols-outlined fs-20" aria-hidden="true">bookmark</span>
             <span class="font-label text-label-lg" data-design-text-token="label-lg">Saved Opportunities</span>
           </a>
-          <a href="campushub_student_dashboard.html#applications-section" class="min-h-44 px-gutter-md rounded text-light-on-surface d-text-surface hover-bg-elevated d-hover-bg-elevated flex items-center gap-gutter-sm">
+          <a href="#applications-main" data-action="closeMobileSidebar" class="min-h-44 px-gutter-md rounded bg-light-primary d-bg-primary text-light-on-primary d-text-on-primary flex items-center gap-gutter-sm">
             <span class="material-symbols-outlined fs-20" aria-hidden="true">assignment</span>
             <span class="font-label text-label-lg" data-design-text-token="label-lg">My Applications</span>
           </a>
-          
+          <a href="campushub_submit_opportunity.html" class="min-h-44 px-gutter-md rounded text-light-on-surface d-text-surface hover-bg-elevated d-hover-bg-elevated flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined fs-20" aria-hidden="true">add_circle</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Submit Opportunity</span>
+          </a>
           <a href="campushub_student_dashboard.html#profile-section" class="min-h-44 px-gutter-md rounded text-light-on-surface d-text-surface hover-bg-elevated d-hover-bg-elevated flex items-center gap-gutter-sm">
             <span class="material-symbols-outlined fs-20" aria-hidden="true">person</span>
             <span class="font-label text-label-lg" data-design-text-token="label-lg">My Profile</span>
@@ -314,7 +348,7 @@
     </aside>
   </div>
 
-  <!-- QUICK ACTION / APPLY MODAL -->
+  <!-- QUICK ACTION MODAL -->
   <div id="modal-overlay" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-overlay-dark">
     <div role="dialog" aria-modal="true" aria-labelledby="modal-title" class="w-full max-w-lg rounded-lg border border-light-border d-border bg-light-surface-card d-bg-card p-gutter-lg flex flex-col gap-gutter-md">
       <div class="flex items-start justify-between gap-gutter-md">
@@ -332,7 +366,7 @@
 
   
 
-  <script src="js/api.js"></script>
-  <script src="js/events.js"></script>
-  <script src="js/pages/saved_opportunities.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/events.js"></script>
+  <script src="../js/pages/my_applications.js"></script>
 </body></html>

@@ -56,9 +56,11 @@ function validateStep(step) {
   if (step === 4) {
     adminQuestions.forEach(function (question) {
       if (!question.required) return;
-      var input = document.getElementById(question.id);
+      var input = question.type === 'radio'
+        ? document.querySelector('input[name="' + question.id + '"]:checked')
+        : document.getElementById(question.id);
       var error = document.getElementById('err-' + question.id);
-      var ok = input && input.value.trim().length > 0;
+      var ok = input && (question.type === 'radio' || input.value.trim().length > 0);
       if (error) error.hidden = ok;
       valid = ok && valid;
     });
@@ -76,7 +78,9 @@ function collectAnswers() {
       if (input) answers[id] = input.value.trim();
     });
   adminQuestions.forEach(function (question) {
-    var input = document.getElementById(question.id);
+    var input = question.type === 'radio'
+      ? document.querySelector('input[name="' + question.id + '"]:checked')
+      : document.getElementById(question.id);
     if (input) answers[question.id] = input.value.trim();
   });
   return answers;
@@ -167,7 +171,12 @@ function applyExistingApplication() {
     var answers = JSON.parse(existingApplication.answers_json);
     Object.keys(answers).forEach(function (id) {
       var input = document.getElementById(id);
-      if (input) input.value = answers[id] || '';
+      if (input) {
+        input.value = answers[id] || '';
+      } else {
+        var radio = document.querySelector('input[name="' + id + '"][value="' + answers[id] + '"]');
+        if (radio) radio.checked = true;
+      }
     });
   } catch (e) {
     setFeedback('Saved questionnaire answers could not be read.', true);

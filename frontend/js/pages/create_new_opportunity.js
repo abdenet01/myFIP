@@ -118,16 +118,18 @@ var questions = [
     }
 
     function buildPayload(status) {
+      var shortDescription = (document.getElementById('opp-short-desc').value || '').trim();
+      var fullDescription = (document.getElementById('opp-full-desc').value || '').trim();
       return {
         title: (document.getElementById('opp-title').value || '').trim(),
         organization: (document.getElementById('opp-org').value || '').trim(),
         category_id: (document.getElementById('opp-category').value || '').trim(),
         location: (document.getElementById('opp-location').value || 'Remote').trim(),
         deadline: (document.getElementById('opp-deadline').value || '').trim(),
-        description: (document.getElementById('opp-description').value || '').trim(),
-        eligibility: (document.getElementById('opp-eligibility') ? document.getElementById('opp-eligibility').value : '').trim(),
+        description: fullDescription || shortDescription,
+        eligibility: (document.getElementById('opp-elig-req') ? document.getElementById('opp-elig-req').value : '').trim(),
         skills: (document.getElementById('opp-skills') ? document.getElementById('opp-skills').value : '').trim(),
-        apply_url: (document.getElementById('opp-apply-url').value || '').trim(),
+        apply_url: (document.getElementById('opp-url').value || '').trim(),
         status: status,
         questions: questions,
       };
@@ -160,7 +162,7 @@ var questions = [
         if (res.ok) {
           showFeedback('Opportunity saved to MySQL database (ID #' + res.id + ') and published for CampusHub students!', false);
         } else {
-          showFeedback(res.error || 'Please sign in as an Administrator (aabdenet@gmail.com) to publish opportunities.', true);
+          showFeedback(res.error || 'Please sign in with a backend-provided administrator account to publish opportunities.', true);
         }
       });
     }

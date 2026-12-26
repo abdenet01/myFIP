@@ -48,28 +48,28 @@ Campus Opportunity Hub provides a responsive web interface for students and admi
 ## Project Structure
 
 ```text
-CampusHub/
-├── css/
-│   └── styles.css
-├── js/
-│   ├── api.js
-│   ├── events.js
-│   └── pages/
-├── images/
-├── *.html
-└── README.md
+campus opportunity/
+├── backend/             # Node.js + Express + MySQL API
+├── frontend/            # HTML, CSS, JavaScript, images
+├── README.md            # Project setup and overview
+└── .gitignore
 ```
 
-## Running the Frontend
+## Running the Full Project with XAMPP
 
-The frontend is designed to be served through an Express backend on the same origin because its API requests use `/api`.
+The frontend is served by the included Express backend on the same origin because its API requests use `/api`.
 
-1. Obtain the configured backend server from the development team.
-2. Start the backend server.
-3. Open the frontend through the backend server URL.
-4. Sign in using an appropriate account.
+1. Start XAMPP MySQL.
+2. In `backend/`, copy `.env.example` to `.env` and keep the default XAMPP settings (`root` with no password).
+3. Run `npm install`.
+4. Run `npm run setup` to create the database/schema and seed the development admin account.
+5. Run `npm start`.
+6. Open `http://localhost:3000/` or `http://localhost:3000/pages/campushub_homepage.html`.
+
+The default development admin account is configured in `backend/.env.example`. Change the password before using the project outside local development.
 
 Opening individual HTML files directly through `file://` will not provide full API functionality.
+All application HTML pages are stored in `frontend/pages/`; shared CSS, JavaScript, and images remain in their existing folders.
 
 ## Current Development Status
 
@@ -86,11 +86,9 @@ Live backend integration and database compatibility have not yet been verified.
 
 Dashboard previews or sample data, where provided, should not be confused with real authenticated backend functionality.
 
-## Project Scope
+## Backend
 
-This repository focuses on the **frontend implementation** of Campus Opportunity Hub.
-
-It documents the interface, client-side behavior, styling, and frontend API integration layer. Backend implementation and live database operations are outside the scope of this repository.
+The included `backend/` application uses Node.js, Express, MySQL (`mysql2`), JWT bearer authentication, and bcrypt password hashing. It serves the frontend and provides the `/api` routes used by the existing pages.
 
 ## Author
 

@@ -84,8 +84,43 @@ var requiredIds = ['opp-title', 'opp-org', 'opp-category', 'opp-location', 'opp-
       };
       try {
         localStorage.setItem('campushub-submit-draft', JSON.stringify(draft));
-      } catch (e) {}
-      showBanner('Draft saved. You can finish and submit this opportunity anytime.', false);
+        showBanner('Draft saved. You can finish and submit this opportunity anytime.', false);
+      } catch (e) {
+        showBanner('The draft could not be saved in this browser. Please allow local storage and try again.', true);
+      }
+    }
+
+    function restoreDraft() {
+      var raw;
+      try {
+        raw = localStorage.getItem('campushub-submit-draft');
+      } catch (e) {
+        showBanner('A saved draft could not be read because browser storage is unavailable.', true);
+        return;
+      }
+      if (!raw) return;
+      try {
+        var draft = JSON.parse(raw);
+        var fields = {
+          'opp-title': draft.title,
+          'opp-org': draft.org,
+          'opp-category': draft.category,
+          'opp-location': draft.location,
+          'opp-description': draft.description,
+          'opp-eligibility': draft.eligibility,
+          'opp-skills': draft.skills,
+          'opp-deadline': draft.deadline,
+          'opp-apply-url': draft.applyUrl,
+          'opp-source-url': draft.sourceUrl
+        };
+        Object.keys(fields).forEach(function (id) {
+          var input = document.getElementById(id);
+          if (input && fields[id] !== undefined && fields[id] !== null) input.value = fields[id];
+        });
+        showBanner('Your saved draft was restored.', false);
+      } catch (e) {
+        showBanner('The saved draft is invalid and could not be restored.', true);
+      }
     }
 
     function validateField(inputId, errId, checkFn) {
@@ -153,6 +188,7 @@ var requiredIds = ['opp-title', 'opp-org', 'opp-category', 'opp-location', 'opp-
       document.getElementById('submit-success-card').setAttribute('hidden', '');
       document.getElementById('opportunity-form').removeAttribute('hidden');
       updateProgress();
+      restoreDraft();
     }
 
     document.querySelectorAll('#opportunity-form input, #opportunity-form select, #opportunity-form textarea').forEach(function (el) {
@@ -189,6 +225,7 @@ if (typeof isValidUrl === 'function') window.CampusHubActions.isValidUrl = isVal
 if (typeof openMobileSidebar === 'function') window.CampusHubActions.openMobileSidebar = openMobileSidebar;
 if (typeof openQuickModal === 'function') window.CampusHubActions.openQuickModal = openQuickModal;
 if (typeof resetSubmissionForm === 'function') window.CampusHubActions.resetSubmissionForm = resetSubmissionForm;
+if (typeof restoreDraft === 'function') window.CampusHubActions.restoreDraft = restoreDraft;
 if (typeof saveDraft === 'function') window.CampusHubActions.saveDraft = saveDraft;
 if (typeof setStepVisual === 'function') window.CampusHubActions.setStepVisual = setStepVisual;
 if (typeof showBanner === 'function') window.CampusHubActions.showBanner = showBanner;
